@@ -2,6 +2,13 @@
 /* ==================================================
    VolunteerHub - Event Records
    ================================================== */
+/*
+    File        : js/event_data.js
+    Module      : Event Management Support
+    Contributor : AVAA NATALIA ANAK AMBIU
+    Student ID  : 2026128713
+    Contribution: Shared event data and navigation integration
+*/
 
 const eventRecords = [
     {
