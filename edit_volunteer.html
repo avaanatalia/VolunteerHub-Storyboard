@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Volunteer | VolunteerHub Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <main class="main-content" id="main-content">
+
+        <!-- Breadcrumb -->
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="volunteer_list.html">Volunteers</a>
+
+            <span>/</span>
+
+            <a href="volunteer_details.html"
+               id="details-link">
+
+                Volunteer Details
+
+            </a>
+
+            <span>/</span>
+
+            <span>Edit</span>
+
+        </nav>
+
+        <!-- Page Header -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="page-eyebrow">Admin Portal</p>
+
+                <h1 class="page-title">Edit Volunteer</h1>
+
+                <p class="page-subtitle">
+                    Update volunteer information.
+                </p>
+
+            </div>
+
+            <a href="volunteer_details.html"
+               class="btn btn-outline"
+               id="back-link">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Details
+
+            </a>
+
+        </header>
+
+        <!-- Edit Volunteer Form -->
+
+        <form class="card form-narrow"
+              id="edit-volunteer-form">
+
+            <input type="hidden"
+                   id="volunteer-id"
+                   name="volunteer_id">
+
+            <div class="form-grid">
+
+                <!-- Full Name -->
+
+                <div class="field full">
+
+                    <label for="fullname">
+
+                        Full Name (as per IC)
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="text"
+                           id="fullname"
+                           name="fullname"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <!-- IC Number -->
+
+                <div class="field">
+
+                    <label for="ic">
+
+                        IC Number
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="text"
+                           id="ic"
+                           name="ic"
+                           placeholder="000000-00-0000"
+                           maxlength="14"
+                           pattern="[0-9]{6}-[0-9]{2}-[0-9]{4}"
+                           required>
+
+                </div>
+
+                <!-- Email -->
+
+                <div class="field">
+
+                    <label for="email">
+
+                        Email Address
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           required>
+
+                </div>
+
+                <!-- Phone Number -->
+
+                <div class="field">
+
+                    <label for="phone">
+
+                        Phone Number
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           required>
+
+                </div>
+
+                <!-- Gender -->
+
+                <div class="field">
+
+                    <label for="gender">
+
+                        Gender
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <select id="gender"
+                            name="gender"
+                            required>
+
+                        <option value="">
+                            Select gender
+                        </option>
+
+                        <option value="Female">
+                            Female
+                        </option>
+
+                        <option value="Male">
+                            Male
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Date of Birth -->
+
+                <div class="field">
+
+                    <label for="dob">
+
+                        Date of Birth
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="date"
+                           id="dob"
+                           name="dob"
+                           required>
+
+                </div>
+
+                <!-- Shirt Size -->
+
+                <div class="field">
+
+                    <label for="shirt">
+
+                        Shirt Size
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <select id="shirt"
+                            name="shirt"
+                            required>
+
+                        <option value="">
+                            Select size
+                        </option>
+
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Home Address -->
+
+                <div class="field full">
+
+                    <label for="address">
+
+                        Home Address
+                        <span class="req">*</span>
+
+                    </label>
+
+                    <input type="text"
+                           id="address"
+                           name="address"
+                           maxlength="250"
+                           required>
+
+                </div>
+
+                <!-- Blood Type -->
+
+                <div class="field">
+
+                    <label for="blood">
+                        Blood Type
+                    </label>
+
+                    <select id="blood"
+                            name="blood">
+
+                        <option value="">
+                            Select blood type
+                        </option>
+
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+
+            <div class="form-actions">
+
+                <a href="volunteer_details.html"
+                   id="cancel-link"
+                   class="btn btn-outline">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit"
+                        class="btn btn-primary">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+
+                    Save Changes
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+<script src="js/registration_data.js"></script>
+
+<script>
+
+    /* Load Admin Navigation */
+
+    loadAdminNavigation();
+
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+
+        link.classList.remove("is-active");
+
+        link.removeAttribute("aria-current");
+
+        if (link.getAttribute("href") === "volunteer_list.html") {
+
+            link.classList.add("is-active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
+
+    /* Retrieve Selected Volunteer */
+
+    const volunteer = getSelectedVolunteer();
+
+    const personalProfiles = {
+
+        VOL001: {
+
+            ic: "010512-10-1234",
+
+            gender: "Female",
+
+            dob: "2001-05-12",
+
+            address:
+                "No. 12, Jalan Melati 3, Taman Melati, 40150 Shah Alam, Selangor",
+
+            blood: "B+"
+
+        },
+
+        VOL002: {
+
+            ic: "",
+
+            gender: "Male",
+
+            dob: "",
+
+            address: "Shah Alam, Selangor",
+
+            blood: ""
+
+        },
+
+        VOL003: {
+
+            ic: "",
+
+            gender: "Female",
+
+            dob: "",
+
+            address: "Shah Alam, Selangor",
+
+            blood: ""
+
+        }
+
+    };
+
+    if (!volunteer) {
+
+        document.getElementById("main-content").innerHTML = `
+
+            <section class="card">
+
+                <h1 class="page-title">
+                    Volunteer Not Found
+                </h1>
+
+                <p class="page-subtitle">
+                    The selected volunteer could not be found.
+                </p>
+
+                <div class="btn-row" style="margin-top:20px;">
+
+                    <a href="volunteer_list.html"
+                       class="btn btn-primary">
+
+                        Back to Volunteers
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        `;
+
+    } else {
+
+        const profile = personalProfiles[volunteer.id];
+
+        /* Populate Form */
+
+        document.getElementById("volunteer-id").value =
+            volunteer.id;
+
+        document.getElementById("fullname").value =
+            volunteer.name;
+
+        document.getElementById("ic").value =
+            profile.ic;
+
+        document.getElementById("email").value =
+            volunteer.email;
+
+        document.getElementById("phone").value =
+            volunteer.phone;
+
+        document.getElementById("gender").value =
+            profile.gender;
+
+        document.getElementById("dob").value =
+            profile.dob;
+
+        document.getElementById("address").value =
+            profile.address;
+
+        document.getElementById("shirt").value =
+            volunteer.shirtSize;
+
+        document.getElementById("blood").value =
+            profile.blood;
+
+        /* Return to the Selected Volunteer */
+
+        const detailsUrl =
+            "volunteer_details.html?id=" + volunteer.id;
+
+        document.getElementById("details-link").href =
+            detailsUrl;
+
+        document.getElementById("back-link").href =
+            detailsUrl;
+
+        document.getElementById("cancel-link").href =
+            detailsUrl;
+
+        /* Date Validation */
+
+        document.getElementById("dob").max =
+            new Date().toISOString().split("T")[0];
+
+        /* Handle Form Submission */
+
+        document.getElementById("edit-volunteer-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                window.location.href = detailsUrl;
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

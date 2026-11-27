@@ -1,0 +1,792 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register for Event | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+
+    <style>
+
+        .registration-page {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .registration-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .event-summary {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .event-summary .event-title {
+            font-size: 1.35rem;
+            margin: 0;
+        }
+
+        .event-description {
+            color: var(--muted);
+            font-size: 0.85rem;
+            line-height: 1.7;
+        }
+
+        .section-description {
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-box {
+            padding: 16px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--cream);
+        }
+
+        .confirmation-box label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            line-height: 1.6;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+
+        .confirmation-box input {
+            flex-shrink: 0;
+            width: 17px;
+            height: 17px;
+            accent-color: var(--forest);
+            margin-top: 3px;
+        }
+
+        .registration-page .form-actions {
+            margin-top: 0;
+        }
+
+        .success-notice {
+            background: var(--sage);
+            color: var(--forest);
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+
+            .registration-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <input type="checkbox"
+           id="nav-toggle"
+           class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <!-- Mobile Navigation -->
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger">
+
+            <i class="fa-solid fa-bars"></i>
+
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+
+            <span class="logo-mark" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24"
+                     width="20"
+                     height="20"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                </svg>
+
+            </span>
+
+            <span class="logo-text">VolunteerHub</span>
+
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+
+                <span class="logo-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24"
+                         width="20"
+                         height="20"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="2"
+                         stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="logo-text">VolunteerHub</span>
+
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </label>
+
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+
+                    <a href="volunteer_dashboard.html"
+                       class="nav-link">
+
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="browse_events.html"
+                       class="nav-link is-active"
+                       aria-current="page">
+
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+
+                        <span>Browse Events</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="my_registrations.html"
+                       class="nav-link">
+
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+
+                        <span>My Registrations</span>
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="my_attendance.html"
+                       class="nav-link">
+
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+
+                        <span>My Attendance</span>
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html"
+               class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </span>
+
+                <span class="profile-info">
+
+                    <span class="profile-name">
+                        Aina binti Ahmad
+                    </span>
+
+                    <span class="profile-role">
+                        Volunteer
+                    </span>
+
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="registration-page">
+
+            <!-- Page Header -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <p class="page-eyebrow">
+                        Volunteer Portal
+                    </p>
+
+                    <h1 class="page-title">
+                        Register for Event
+                    </h1>
+
+                    <p class="page-subtitle">
+                        Review the event details and confirm your registration.
+                    </p>
+
+                </div>
+
+                <a href="browse_events.html"
+                   class="btn btn-secondary">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to Events
+
+                </a>
+
+            </header>
+
+            <div class="registration-layout">
+
+                <!-- Event Summary -->
+
+                <section class="card event-summary">
+
+                    <div class="event-top">
+
+                        <span class="tag" id="event-category"></span>
+
+                        <span class="badge" id="event-status"></span>
+
+                    </div>
+
+                    <h2 class="event-title"
+                        id="event-name"></h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+
+                            <i class="fa-solid fa-calendar-days"></i>
+
+                            <span id="event-date"></span>
+
+                        </li>
+
+                        <li>
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            <span id="event-time"></span>
+
+                        </li>
+
+                        <li>
+
+                            <i class="fa-solid fa-location-dot"></i>
+
+                            <span id="event-location"></span>
+
+                        </li>
+
+                        <li>
+
+                            <i class="fa-solid fa-users"></i>
+
+                            <span id="event-capacity"></span>
+
+                        </li>
+
+                    </ul>
+
+                    <p class="event-description"
+                       id="event-description"></p>
+
+                    <div class="slots">
+
+                        <p class="slots-text"
+                           id="slots-text"></p>
+
+                        <div class="slots-bar">
+
+                            <span class="slots-fill"
+                                  id="slots-fill"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Registration Form -->
+
+                <form id="registration-form"
+                      class="registration-form">
+
+                    <input type="hidden"
+                           name="event_id"
+                           id="hidden-event-id">
+
+                    <input type="hidden"
+                           name="volunteer_id"
+                           value="VOL001">
+
+                    <!-- Volunteer Details -->
+
+                    <section class="card">
+
+                        <h2 class="card-title">
+                            Your Details
+                        </h2>
+
+                        <p class="section-description">
+                            Review the information from your volunteer profile.
+                        </p>
+
+                        <dl class="detail-grid">
+
+                            <div class="detail">
+
+                                <dt>Name</dt>
+
+                                <dd id="volunteer-name"></dd>
+
+                            </div>
+
+                            <div class="detail">
+
+                                <dt>Phone</dt>
+
+                                <dd id="volunteer-phone"></dd>
+
+                            </div>
+
+                            <div class="detail">
+
+                                <dt>Shirt Size</dt>
+
+                                <dd id="volunteer-shirt"></dd>
+
+                            </div>
+
+                            <div class="detail">
+
+                                <dt>Emergency Contact</dt>
+
+                                <dd id="emergency-name"></dd>
+
+                                <dd id="emergency-phone"></dd>
+
+                            </div>
+
+                        </dl>
+
+                        <div class="form-actions">
+
+                            <a href="edit_profile.html"
+                               class="btn btn-secondary">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                                Edit Profile
+
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Additional Remarks -->
+
+                    <section class="card">
+
+                        <div class="card-head">
+
+                            <h2 class="card-title">
+                                Remarks
+                            </h2>
+
+                            <span class="optional-tag">
+                                Optional
+                            </span>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="remarks">
+                                Additional Information
+                            </label>
+
+                            <textarea id="remarks"
+                                      name="remarks"
+                                      rows="4"
+                                      maxlength="500"
+                                      placeholder="Any additional information the organiser should know?"></textarea>
+
+                            <p class="form-hint">
+                                Maximum 500 characters.
+                            </p>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Registration Confirmation -->
+
+                    <section class="card">
+
+                        <h2 class="card-title">
+                            Confirmation
+                        </h2>
+
+                        <div class="confirmation-box">
+
+                            <label for="agree">
+
+                                <input type="checkbox"
+                                       id="agree"
+                                       name="agree"
+                                       value="yes"
+                                       required>
+
+                                <span>
+                                    I confirm my details are correct and
+                                    I will attend this event if my
+                                    registration is approved.
+                                </span>
+
+                            </label>
+
+                        </div>
+
+                        <p class="form-hint"
+                           style="margin-top:14px;">
+
+                            Your registration will be reviewed by an admin.
+                            You can check its status in My Registrations.
+
+                        </p>
+
+                    </section>
+
+                    <!-- Form Actions -->
+
+                    <div class="form-actions">
+
+                        <a href="browse_events.html"
+                           class="btn btn-secondary">
+
+                            Cancel
+
+                        </a>
+
+                        <button type="submit"
+                                class="btn btn-primary"
+                                id="confirm-button">
+
+                            <i class="fa-solid fa-check"></i>
+
+                            Confirm Registration
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+<script src="js/registration_data.js"></script>
+
+<script>
+
+    const params = new URLSearchParams(window.location.search);
+
+    /* Default event is Tree Planting Day */
+
+    const eventId = params.get("id") || "EVT005";
+
+    const selectedEvent = getEventById(eventId);
+
+    /* Current volunteer */
+
+    const volunteer = getVolunteerById("VOL001");
+
+    if (!selectedEvent || !volunteer) {
+
+        document.getElementById("main-content").innerHTML = `
+
+            <section class="card">
+
+                <h1 class="page-title">Event Not Found</h1>
+
+                <p class="page-subtitle">
+                    The selected event could not be found.
+                </p>
+
+                <div class="form-actions">
+
+                    <a href="browse_events.html"
+                       class="btn btn-primary">
+
+                        Back to Events
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        `;
+
+    } else {
+
+        /* Event Information */
+
+        document.getElementById("hidden-event-id").value =
+            selectedEvent.id;
+
+        document.getElementById("event-name").textContent =
+            selectedEvent.name;
+
+        const categoryTag =
+            document.getElementById("event-category");
+
+        categoryTag.textContent = selectedEvent.category;
+
+        categoryTag.classList.add(
+            "tag-" + selectedEvent.category.toLowerCase()
+        );
+
+        const statusBadge =
+            document.getElementById("event-status");
+
+        statusBadge.textContent = selectedEvent.status;
+
+        if (selectedEvent.status === "Open") {
+
+            statusBadge.classList.add("badge-success");
+
+        } else if (selectedEvent.status === "Full") {
+
+            statusBadge.classList.add("badge-danger");
+
+        } else {
+
+            statusBadge.classList.add("badge-closed");
+
+        }
+
+        document.getElementById("event-date").textContent =
+            formatEventDate(selectedEvent.date);
+
+        document.getElementById("event-time").textContent =
+            formatEventTime(selectedEvent.start) + " – " +
+            formatEventTime(selectedEvent.end);
+
+        document.getElementById("event-location").textContent =
+            selectedEvent.location;
+
+        const spotsLeft =
+            selectedEvent.capacity - selectedEvent.approved;
+
+        document.getElementById("event-capacity").textContent =
+            spotsLeft + " spots available";
+
+        document.getElementById("event-description").textContent =
+            selectedEvent.description;
+
+        document.getElementById("slots-text").textContent =
+            selectedEvent.approved + " / " +
+            selectedEvent.capacity + " slots filled";
+
+        document.getElementById("slots-fill").style.width =
+            (selectedEvent.approved / selectedEvent.capacity * 100) + "%";
+
+        /* Volunteer Information */
+
+        document.getElementById("volunteer-name").textContent =
+            volunteer.name;
+
+        document.getElementById("volunteer-phone").textContent =
+            volunteer.phone;
+
+        document.getElementById("volunteer-shirt").textContent =
+            volunteer.shirtSize;
+
+        document.getElementById("emergency-name").textContent =
+            volunteer.emergencyName;
+
+        document.getElementById("emergency-phone").textContent =
+            volunteer.emergencyPhone;
+
+        /* Prevent duplicate registrations */
+
+        const alreadyRegistered = registrationRecords.some(
+
+            registration =>
+
+                registration.volunteerId === volunteer.id &&
+
+                registration.eventId === selectedEvent.id &&
+
+                (
+                    registration.status === "Pending" ||
+                    registration.status === "Approved"
+                )
+
+        );
+
+        const confirmButton =
+            document.getElementById("confirm-button");
+
+        /* Check event availability */
+
+        if (selectedEvent.status !== "Open" || spotsLeft <= 0) {
+
+            confirmButton.disabled = true;
+
+            confirmButton.textContent = "Registration Unavailable";
+
+        } else if (alreadyRegistered) {
+
+            confirmButton.disabled = true;
+
+            confirmButton.textContent = "Already Registered";
+
+        }
+
+        /* Handle Registration */
+
+        document.getElementById("registration-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                if (selectedEvent.status !== "Open" ||
+                    spotsLeft <= 0 ||
+                    alreadyRegistered) {
+
+                    return;
+
+                }
+
+                if (volunteer.profileStatus !== "Complete") {
+
+                    window.location.href =
+                        "profile_required.html?id=" + selectedEvent.id;
+
+                    return;
+
+                }
+
+                window.location.href = "my_registrations.html";
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registrations | VolunteerHub Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="navbar/navbar.css">
+
+<style>
+.page-header {
+    margin-bottom: 26px;
+}
+
+.page-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.page-title {
+    font-size: 30px;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--deep);
+    font: inherit;
+    font-size: 14px;
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.data-table td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.data-table tbody tr:hover {
+    background: #FAFAF6;
+}
+
+.cell-title {
+    font-weight: 600;
+}
+
+.cell-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-approved {
+    background: var(--sage);
+    color: var(--forest);
+}
+
+.badge-pending {
+    background: #FFF1D6;
+    color: #8A5A00;
+}
+
+.badge-rejected {
+    background: #FCEEEC;
+    color: #B3261E;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.icon-btn:hover {
+    background: var(--cream);
+}
+
+.table-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+.pagination {
+    display: flex;
+    gap: 8px;
+}
+
+.pagination button {
+    background: white;
+    color: var(--forest);
+    border: 1px solid var(--border);
+    padding: 8px 13px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<input type="checkbox" id="nav-toggle" class="nav-toggle"
+       aria-label="Toggle navigation menu">
+
+<header class="mobile-bar">
+    <label for="nav-toggle" class="nav-burger">
+        <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <a href="admin_dashboard.html" class="logo">
+        <span class="logo-mark">
+            <i class="fa-regular fa-heart"></i>
+        </span>
+        <span class="logo-text">VolunteerHub</span>
+    </a>
+</header>
+
+<label for="nav-toggle" class="nav-overlay"></label>
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <a href="admin_dashboard.html" class="logo">
+            <span class="logo-mark">
+                <i class="fa-regular fa-heart"></i>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+        <label for="nav-toggle" class="sidebar-close">
+            <i class="fa-solid fa-xmark"></i>
+        </label>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-label">Main menu</p>
+
+        <ul class="nav-list">
+
+            <li>
+                <a href="admin_dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-table-columns nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="event_list.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-days nav-icon"></i>
+                    <span>Events</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="registration_list.html"
+                   class="nav-link is-active" aria-current="page">
+                    <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                    <span>Registrations</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="volunteer_list.html" class="nav-link">
+                    <i class="fa-solid fa-users nav-icon"></i>
+                    <span>Volunteers</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="attendance_list.html" class="nav-link">
+                    <i class="fa-solid fa-user-check nav-icon"></i>
+                    <span>Attendance</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-card">
+            <span class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="profile-info">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Admin</span>
+            </span>
+        </div>
+
+        <a href="login.html" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="main-content" id="main-content">
+
+    <div class="page-header">
+
+        <p class="page-eyebrow">Registration Management</p>
+
+        <h1 class="page-title">Registrations</h1>
+
+        <p class="page-subtitle">
+            Review and manage volunteer event registrations.
+        </p>
+
+    </div>
+
+    <form class="filter-bar" id="filter-form">
+
+        <input type="search" id="search"
+               placeholder="Search volunteer or registration ID">
+
+        <select id="event-filter">
+            <option value="">All Events</option>
+            <option>Beach Cleanup</option>
+            <option>Food Bank Drive</option>
+            <option>First Aid Workshop</option>
+            <option>Reading Buddies</option>
+            <option>Tree Planting Day</option>
+            <option>Elderly Home Visit</option>
+        </select>
+
+        <select id="status-filter">
+            <option value="">All Statuses</option>
+            <option>Pending</option>
+            <option>Approved</option>
+            <option>Rejected</option>
+        </select>
+
+    </form>
+
+    <section class="table-card">
+
+        <div class="table-scroll">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Registration ID</th>
+                        <th>Volunteer</th>
+                        <th>Event</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="registration-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer">
+
+            <span id="table-count"></span>
+
+            <div class="pagination">
+                <button type="button" id="previous">Previous</button>
+                <button type="button" id="next">Next</button>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+<script>
+const registrations = [
+    {
+        id: "REG001",
+        volunteerId: "VOL001",
+        name: "Aina binti Ahmad",
+        event: "Beach Cleanup",
+        date: "1 Dec 2026",
+        status: "Approved"
+    },
+    {
+        id: "REG002",
+        volunteerId: "VOL002",
+        name: "Daniel Lim",
+        event: "Beach Cleanup",
+        date: "2 Dec 2026",
+        status: "Approved"
+    },
+    {
+        id: "REG003",
+        volunteerId: "VOL003",
+        name: "Farah Nadia",
+        event: "Beach Cleanup",
+        date: "3 Dec 2026",
+        status: "Approved"
+    },
+    {
+        id: "REG004",
+        volunteerId: "VOL001",
+        name: "Aina binti Ahmad",
+        event: "Food Bank Drive",
+        date: "5 Dec 2026",
+        status: "Approved"
+    },
+    {
+        id: "REG005",
+        volunteerId: "VOL001",
+        name: "Aina binti Ahmad",
+        event: "Reading Buddies",
+        date: "10 Dec 2026",
+        status: "Approved"
+    },
+    {
+        id: "REG006",
+        volunteerId: "VOL002",
+        name: "Daniel Lim",
+        event: "Tree Planting Day",
+        date: "20 Dec 2026",
+        status: "Pending"
+    },
+    {
+        id: "REG007",
+        volunteerId: "VOL003",
+        name: "Farah Nadia",
+        event: "Elderly Home Visit",
+        date: "19 Dec 2026",
+        status: "Rejected"
+    }
+];
+
+let currentPage = 1;
+const pageSize = 3;
+
+function renderRegistrations() {
+
+    const search = document.getElementById("search").value.toLowerCase();
+    const eventFilter = document.getElementById("event-filter").value;
+    const statusFilter = document.getElementById("status-filter").value;
+
+    const filtered = registrations.filter(reg =>
+        (reg.name.toLowerCase().includes(search) ||
+         reg.id.toLowerCase().includes(search)) &&
+        (!eventFilter || reg.event === eventFilter) &&
+        (!statusFilter || reg.status === statusFilter)
+    );
+
+    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    currentPage = Math.min(currentPage, totalPages);
+
+    const start = (currentPage - 1) * pageSize;
+    const pageRecords = filtered.slice(start, start + pageSize);
+
+    document.getElementById("registration-table").innerHTML =
+        pageRecords.length ? pageRecords.map(reg => `
+            <tr>
+                <td>${reg.id}</td>
+
+                <td>
+                    <span class="cell-title">${reg.name}</span>
+                    <span class="cell-sub">${reg.volunteerId}</span>
+                </td>
+
+                <td>${reg.event}</td>
+
+                <td>${reg.date}</td>
+
+                <td>
+                    <span class="badge badge-${reg.status.toLowerCase()}">
+                        ${reg.status}
+                    </span>
+                </td>
+
+                <td>
+                    <a href="registration_details.html?id=${reg.id}"
+                       class="icon-btn" title="View Registration">
+                        <i class="fa-solid fa-eye"></i>
+                    </a>
+                </td>
+            </tr>
+        `).join("") :
+        '<tr><td colspan="6">No registrations found.</td></tr>';
+
+    document.getElementById("table-count").textContent =
+        "Showing " + (filtered.length ? start + 1 : 0) +
+        "–" + Math.min(start + pageSize, filtered.length) +
+        " of " + filtered.length + " registrations";
+
+    document.getElementById("previous").disabled = currentPage === 1;
+    document.getElementById("next").disabled = currentPage === totalPages;
+}
+
+function resetPage() {
+    currentPage = 1;
+    renderRegistrations();
+}
+
+document.getElementById("search").addEventListener("input", resetPage);
+document.getElementById("event-filter").addEventListener("change", resetPage);
+document.getElementById("status-filter").addEventListener("change", resetPage);
+
+document.getElementById("previous").addEventListener("click", function() {
+    currentPage--;
+    renderRegistrations();
+});
+
+document.getElementById("next").addEventListener("click", function() {
+    currentPage++;
+    renderRegistrations();
+});
+
+document.getElementById("filter-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    resetPage();
+});
+
+renderRegistrations();
+</script>
+
+</body>
+</html>

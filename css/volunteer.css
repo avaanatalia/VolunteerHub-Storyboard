@@ -1,0 +1,829 @@
+
+/* ==========================================================
+   VolunteerHub - Volunteer Portal Stylesheet
+   ========================================================== */
+
+/* ---------- General Page Layout ---------- */
+
+.main-content {
+    font-family: var(--font-sans);
+    color: var(--deep);
+}
+
+.main-content .events-page,
+.main-content .profile-page,
+.main-content .required-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.main-content .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.main-content .page-eyebrow {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 7px;
+}
+
+.main-content .page-title {
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0;
+}
+
+.main-content .page-subtitle {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+}
+
+/* ---------- Cards ---------- */
+
+.main-content .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+}
+
+.main-content .card-title {
+    margin: 0 0 18px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.main-content .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.main-content .card-head .card-title {
+    margin: 0;
+}
+
+.main-content .card-meta,
+.main-content .card-text {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Buttons ---------- */
+
+.main-content .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 44px;
+    width: auto;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: 600 0.88rem/1.3 var(--font-sans);
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+}
+
+.main-content .btn-primary {
+    background: var(--forest);
+    color: var(--white);
+}
+
+.main-content .btn-primary:hover {
+    background: var(--deep);
+    color: var(--white);
+}
+
+.main-content .btn-secondary {
+    background: var(--white);
+    color: var(--forest);
+    border-color: var(--border);
+}
+
+.main-content .btn-secondary:hover {
+    background: var(--cream);
+}
+
+.main-content .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.main-content .btn:focus-visible,
+.main-content .page-btn:focus-visible {
+    outline: 3px solid var(--sage);
+    outline-offset: 2px;
+}
+
+/* ---------- Status Badges and Category Tags ---------- */
+
+.main-content .badge,
+.main-content .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main-content .badge-success {
+    background: var(--sage);
+    color: var(--forest);
+}
+
+.main-content .badge-warning {
+    background: #FFF1D6;
+    color: #805300;
+}
+
+.main-content .badge-danger {
+    background: #FCEEEC;
+    color: #B3261E;
+}
+
+.main-content .badge-closed {
+    background: #ECEDE6;
+    color: var(--muted);
+}
+
+.main-content .tag-environment {
+    background: #E9F0DE;
+    color: #365B32;
+}
+
+.main-content .tag-community {
+    background: #EDF0F7;
+    color: #40557B;
+}
+
+.main-content .tag-education {
+    background: #F3EAF8;
+    color: #684785;
+}
+
+.main-content .tag-health {
+    background: #FBE9E8;
+    color: #9A3838;
+}
+
+/* ---------- Alerts and Notices ---------- */
+
+.main-content .alert-banner,
+.main-content .notice {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #FFF4DA;
+    border: 1px solid #EAD9AF;
+    border-radius: 14px;
+    color: #694A12;
+    font-size: 0.88rem;
+    padding: 14px 16px;
+    margin-bottom: 22px;
+}
+
+.main-content .alert-icon {
+    display: inline-flex;
+    font-size: 1.05rem;
+}
+
+.main-content .alert-text,
+.main-content .notice p {
+    flex: 1 1 180px;
+}
+
+.main-content .alert-btn {
+    flex-shrink: 0;
+}
+
+.main-content .notice {
+    background: #EAF0E5;
+    border-color: #DDE5D6;
+    color: var(--deep);
+}
+
+/* ---------- Shared Form Controls ---------- */
+
+.main-content .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.main-content .form-group label,
+.main-content .form-fieldset legend {
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.main-content .form-group input,
+.main-content .form-group select,
+.main-content .form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 13px;
+    font: 0.9rem/1.5 var(--font-sans);
+    color: var(--deep);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+}
+
+.main-content .form-group textarea {
+    resize: vertical;
+    min-height: 84px;
+}
+
+.main-content .form-group input:focus,
+.main-content .form-group select:focus,
+.main-content .form-group textarea:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px var(--sage);
+}
+
+.main-content .form-group input[type=file] {
+    padding: 7px;
+}
+
+.main-content .form-group input[type=file]::file-selector-button {
+    background: var(--sage);
+    color: var(--deep);
+    border: 0;
+    border-radius: 7px;
+    padding: 7px 10px;
+    margin-right: 10px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.main-content .form-hint {
+    font-size: 0.77rem;
+    color: var(--muted);
+}
+
+.main-content .required {
+    color: #B3261E;
+}
+
+/* ==========================================================
+   BROWSE EVENTS
+   ========================================================== */
+
+.main-content .filter-form {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+    gap: 14px;
+    align-items: end;
+}
+
+.main-content .filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.main-content .reset-link {
+    color: var(--forest);
+    font-size: 0.84rem;
+    font-weight: 600;
+}
+
+.main-content .reset-link:hover {
+    text-decoration: underline;
+}
+
+.main-content .event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.main-content .event-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+}
+
+.main-content .event-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 7px;
+    align-items: center;
+}
+
+.main-content .event-title {
+    font-size: 1.13rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.main-content .event-meta {
+    display: grid;
+    gap: 9px;
+    font-size: 0.84rem;
+    color: var(--muted);
+}
+
+.main-content .event-meta li {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.main-content .event-meta i {
+    color: var(--forest);
+    width: 15px;
+    flex-shrink: 0;
+    margin-top: 3px;
+    text-align: center;
+}
+
+.main-content .slots {
+    margin-top: auto;
+}
+
+.main-content .slots-text {
+    color: var(--muted);
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.main-content .slots-bar {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: var(--cream);
+}
+
+.main-content .slots-fill {
+    height: 100%;
+    display: block;
+    background: var(--forest);
+    border-radius: 99px;
+}
+
+.main-content .slots-fill-full {
+    background: #B3261E;
+}
+
+.main-content .event-card .btn {
+    width: 100%;
+}
+
+/* ---------- Pagination ---------- */
+
+.main-content .pagination {
+    margin-top: 26px;
+}
+
+.main-content .pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+}
+
+.main-content .page-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    min-width: 36px;
+    min-height: 36px;
+    padding: 6px 11px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 0.8rem;
+}
+
+.main-content .page-btn.is-current {
+    color: var(--white);
+    background: var(--forest);
+    border-color: var(--forest);
+}
+
+.main-content .page-btn.is-disabled {
+    opacity: 0.5;
+}
+
+/* ==========================================================
+   MY PROFILE AND EDIT PROFILE
+   ========================================================== */
+
+.main-content .profile-page > .card + .card,
+.main-content .profile-form > .card + .card {
+    margin-top: 20px;
+}
+
+.main-content .detail-grid,
+.main-content .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 24px;
+    margin: 0;
+}
+
+.main-content .detail-wide,
+.main-content .form-wide {
+    grid-column: 1 / -1;
+}
+
+.main-content .detail dt {
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.main-content .detail dd {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.main-content .detail-stack {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+}
+
+.main-content .form-single {
+    grid-template-columns: 1fr;
+}
+
+/* ---------- Profile Photo ---------- */
+
+.main-content .personal-layout {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 26px;
+    align-items: start;
+}
+
+.main-content .photo-block {
+    text-align: center;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 18px 10px;
+}
+
+.main-content .photo-placeholder {
+    display: grid;
+    place-items: center;
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 1.8rem;
+}
+
+.main-content .photo-caption {
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.main-content .not-provided {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.85rem;
+}
+
+/* ---------- Profile Status ---------- */
+
+.main-content .missing-list {
+    list-style: disc;
+    padding-left: 22px;
+    margin: 10px 0 16px;
+    color: #805300;
+    font-size: 0.85rem;
+}
+
+/* ---------- Skills and Availability ---------- */
+
+.main-content .chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.main-content .chip {
+    display: inline-flex;
+    background: var(--sage);
+    color: var(--forest);
+    border-radius: 99px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.main-content .skill-view-groups,
+.main-content .skill-groups,
+.main-content .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.main-content .skill-view-groups {
+    margin: 10px 0 20px;
+}
+
+.main-content .skill-view-group,
+.main-content .skill-group,
+.main-content .contact-box {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+
+.main-content .skill-group-title,
+.main-content .contact-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin: 0 0 12px;
+    color: var(--deep);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.main-content .skill-group-title i {
+    color: var(--forest);
+}
+
+.main-content .optional-tag {
+    font-weight: 500;
+    font-size: 0.73rem;
+    color: var(--muted);
+}
+
+/* ---------- Volunteer Experience ---------- */
+
+.main-content .experience-list {
+    display: grid;
+    gap: 10px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.main-content .experience-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    background: var(--cream);
+    font-size: 0.88rem;
+}
+
+.main-content .experience-no {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--forest);
+    font-weight: 600;
+}
+
+/* ---------- Consent and Form Options ---------- */
+
+.main-content .consent-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+}
+
+.main-content .form-fieldset {
+    min-width: 0;
+    border: 0;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.main-content .form-fieldset:last-child {
+    margin-bottom: 0;
+}
+
+.main-content .form-fieldset legend {
+    margin-bottom: 9px;
+    padding: 0;
+}
+
+.main-content .skill-hint {
+    margin-bottom: 12px;
+}
+
+.main-content .skill-other {
+    margin-top: 16px;
+}
+
+.main-content .option-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+}
+
+.main-content .option {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.main-content .option input {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--forest);
+    margin: 2px 0 0;
+}
+
+.main-content .option-consent {
+    line-height: 1.6;
+}
+
+.main-content .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+/* ==========================================================
+   PROFILE REQUIRED
+   ========================================================== */
+
+.main-content .required-page {
+    max-width: 700px;
+    padding: 30px 0;
+}
+
+.main-content .required-card {
+    text-align: center;
+    padding: 34px;
+}
+
+.main-content .required-icon {
+    display: grid;
+    place-items: center;
+    width: 66px;
+    height: 66px;
+    margin: 0 auto 16px;
+    border-radius: 18px;
+    background: var(--sage);
+    color: var(--forest);
+    font-size: 1.65rem;
+}
+
+.main-content .required-title {
+    margin: 0 0 12px;
+    font-size: 1.65rem;
+    letter-spacing: -0.02em;
+}
+
+.main-content .required-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.main-content .required-missing {
+    margin: 24px 0;
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: left;
+}
+
+.main-content .required-subtitle {
+    font-size: 0.95rem;
+    margin: 0 0 14px;
+}
+
+.main-content .required-list {
+    display: grid;
+    gap: 12px;
+}
+
+.main-content .required-list li {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.main-content .required-list i {
+    width: 18px;
+    text-align: center;
+    color: var(--forest);
+}
+
+.main-content .required-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* ==========================================================
+   RESPONSIVE LAYOUTS
+   ========================================================== */
+
+@media (max-width: 1320px) {
+
+    .main-content .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content .filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .main-content .personal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content .photo-block {
+        max-width: 180px;
+    }
+
+}
+
+@media (max-width: 620px) {
+
+    .main-content .event-grid,
+    .main-content .filter-form,
+    .main-content .detail-grid,
+    .main-content .form-grid,
+    .main-content .skill-view-groups,
+    .main-content .skill-groups,
+    .main-content .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content .card {
+        padding: 18px;
+    }
+
+    .main-content .page-header > .btn,
+    .main-content .alert-btn,
+    .main-content .form-actions .btn,
+    .main-content .required-actions .btn {
+        width: 100%;
+    }
+
+    .main-content .filter-actions {
+        justify-content: flex-start;
+    }
+
+}

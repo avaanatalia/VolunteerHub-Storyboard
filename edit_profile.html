@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                </svg>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">VolunteerHub</span>
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html" class="nav-link">
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+                        <span>Browse Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>My Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html" class="nav-link">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Volunteer User</span>
+                    <span class="profile-role">Volunteer</span>
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="profile-page">
+
+            <header class="page-header">
+
+                <div>
+                    <p class="page-eyebrow">Volunteer Portal</p>
+                    <h1 class="page-title">Edit Profile</h1>
+                    <p class="page-subtitle">
+                        Update your personal details and volunteer information.
+                    </p>
+                </div>
+
+            </header>
+
+            <div class="notice" role="status">
+
+                <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+                <p>
+                    Please complete your profile before registering for an event.
+                </p>
+
+            </div>
+
+            <form action="my_profile.html" method="post"
+                  enctype="multipart/form-data" class="profile-form">
+
+                <!-- Account -->
+
+                <section class="card" aria-labelledby="account-title">
+
+                    <h2 class="card-title" id="account-title">Account</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="full_name">Full Name (as per IC)</label>
+
+                            <input type="text" id="full_name" name="full_name"
+                                   value="Aina binti Ahmad" readonly>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="ic_number">IC Number</label>
+
+                            <input type="text" id="ic_number" name="ic_number"
+                                   value="010512-10-1234" readonly>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="email">Email</label>
+
+                            <input type="email" id="email" name="email"
+                                   value="aina.ahmad@example.com" readonly>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="phone">Phone Number</label>
+
+                            <input type="tel" id="phone" name="phone"
+                                   value="012-345 6789">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Personal Information -->
+
+                <section class="card" aria-labelledby="personal-title">
+
+                    <h2 class="card-title" id="personal-title">
+                        Personal Information
+                    </h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group form-wide">
+
+                            <label for="profile_photo">Profile Photo</label>
+
+                            <input type="file" id="profile_photo"
+                                   name="profile_photo" accept=".jpg,.jpeg,.png">
+
+                            <p class="form-hint">
+                                JPG or PNG only. Maximum file size 5MB.
+                            </p>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="gender">
+                                Gender <span class="required">*</span>
+                            </label>
+
+                            <select id="gender" name="gender" required>
+                                <option value="">Select gender</option>
+                                <option value="Male">Male</option>
+                                <option value="Female" selected>Female</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="date_of_birth">
+                                Date of Birth <span class="required">*</span>
+                            </label>
+
+                            <input type="date" id="date_of_birth"
+                                   name="date_of_birth"
+                                   value="2001-05-12" required>
+
+                        </div>
+
+                        <div class="form-group form-wide">
+
+                            <label for="home_address">
+                                Home Address <span class="required">*</span>
+                            </label>
+
+                            <textarea id="home_address" name="home_address"
+                                      rows="3" required>No. 12, Jalan Melati 3, Taman Melati, 40150 Shah Alam, Selangor</textarea>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="shirt_size">
+                                Shirt Size <span class="required">*</span>
+                            </label>
+
+                            <select id="shirt_size" name="shirt_size" required>
+                                <option value="">Select size</option>
+                                <option value="XS">XS</option>
+                                <option value="S">S</option>
+                                <option value="M" selected>M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="2XL">2XL</option>
+                                <option value="3XL">3XL</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="place_of_birth">Place of Birth</label>
+
+                            <input type="text" id="place_of_birth"
+                                   name="place_of_birth"
+                                   value="Kota Bharu, Kelantan">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="religion">Religion</label>
+
+                            <select id="religion" name="religion">
+                                <option value="">Select religion</option>
+                                <option value="Islam" selected>Islam</option>
+                                <option value="Buddhism">Buddhism</option>
+                                <option value="Christianity">Christianity</option>
+                                <option value="Hinduism">Hinduism</option>
+                                <option value="Sikhism">Sikhism</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="race">Race</label>
+
+                            <select id="race" name="race">
+                                <option value="">Select race</option>
+                                <option value="Malay" selected>Malay</option>
+                                <option value="Chinese">Chinese</option>
+                                <option value="Indian">Indian</option>
+                                <option value="Bumiputera Sabah">
+                                    Bumiputera Sabah
+                                </option>
+                                <option value="Bumiputera Sarawak">
+                                    Bumiputera Sarawak
+                                </option>
+                                <option value="Orang Asli">Orang Asli</option>
+                                <option value="Other">Other</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="blood_type">Blood Type</label>
+
+                            <select id="blood_type" name="blood_type">
+                                <option value="">Select blood type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+" selected>B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="illness_allergy">
+                                Illness / Allergy
+                            </label>
+
+                            <input type="text" id="illness_allergy"
+                                   name="illness_allergy"
+                                   placeholder="e.g. Asthma, peanut allergy">
+
+                            <p class="form-hint">Leave empty if none.</p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Skills and Availability -->
+
+                <section class="card" aria-labelledby="skills-title">
+
+                    <h2 class="card-title" id="skills-title">
+                        Skills &amp; Availability
+                    </h2>
+
+                    <fieldset class="form-fieldset">
+
+                        <legend>
+                            Skills <span class="required">*</span>
+                        </legend>
+
+                        <p class="form-hint skill-hint">
+                            Select all skills that apply to you.
+                        </p>
+
+                        <div class="skill-groups">
+
+                            <!-- Medical and Safety -->
+
+                            <div class="skill-group">
+
+                                <h3 class="skill-group-title">
+                                    <i class="fa-solid fa-kit-medical"></i>
+                                    Medical &amp; Safety
+                                </h3>
+
+                                <div class="option-list">
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="First aid" checked>
+                                        <span>First aid</span>
+                                    </label>
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="CPR">
+                                        <span>CPR</span>
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Logistics -->
+
+                            <div class="skill-group">
+
+                                <h3 class="skill-group-title">
+                                    <i class="fa-solid fa-truck"></i>
+                                    Logistics
+                                </h3>
+
+                                <div class="option-list">
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="Driving">
+                                        <span>Driving</span>
+                                    </label>
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="Event crew" checked>
+                                        <span>Event crew</span>
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Technical -->
+
+                            <div class="skill-group">
+
+                                <h3 class="skill-group-title">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                    Technical
+                                </h3>
+
+                                <div class="option-list">
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="IT support">
+                                        <span>IT support</span>
+                                    </label>
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="Photography" checked>
+                                        <span>Photography</span>
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Support -->
+
+                            <div class="skill-group">
+
+                                <h3 class="skill-group-title">
+                                    <i class="fa-solid fa-hand-holding-heart"></i>
+                                    Support
+                                </h3>
+
+                                <div class="option-list">
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="Teaching">
+                                        <span>Teaching</span>
+                                    </label>
+
+                                    <label class="option">
+                                        <input type="checkbox" name="skill"
+                                               value="Cooking">
+                                        <span>Cooking</span>
+                                    </label>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group skill-other">
+
+                            <label for="skill_other">Other skills</label>
+
+                            <input type="text" id="skill_other"
+                                   name="skill_other"
+                                   value="Public speaking"
+                                   placeholder="e.g. Sign language, emcee">
+
+                            <p class="form-hint">
+                                Separate multiple skills with commas.
+                                Leave empty if none.
+                            </p>
+
+                        </div>
+
+                    </fieldset>
+
+                    <fieldset class="form-fieldset">
+
+                        <legend>
+                            Availability <span class="required">*</span>
+                        </legend>
+
+                        <div class="option-list">
+
+                            <label class="option">
+                                <input type="radio" name="availability"
+                                       value="Weekdays">
+                                <span>Weekdays</span>
+                            </label>
+
+                            <label class="option">
+                                <input type="radio" name="availability"
+                                       value="Weekends" checked>
+                                <span>Weekends</span>
+                            </label>
+
+                            <label class="option">
+                                <input type="radio" name="availability"
+                                       value="Both">
+                                <span>Both</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                </section>
+
+                <!-- Volunteer Experience -->
+
+                <section class="card" aria-labelledby="experience-title">
+
+                    <div class="card-head">
+
+                        <h2 class="card-title" id="experience-title">
+                            Volunteer Experience
+                        </h2>
+
+                        <span class="card-meta">
+                            Optional, up to 5 entries
+                        </span>
+
+                    </div>
+
+                    <div class="form-grid form-single">
+
+                        <div class="form-group">
+
+                            <label for="experience_1">Experience 1</label>
+
+                            <input type="text" id="experience_1"
+                                   name="experience_1"
+                                   value="Sukarelawan Sukan SUKIPT 2023 - Urusetia">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="experience_2">Experience 2</label>
+
+                            <input type="text" id="experience_2"
+                                   name="experience_2"
+                                   value="Sukarelawan Hari Kebangsaan 2024 - Pasukan Logistik">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="experience_3">Experience 3</label>
+
+                            <input type="text" id="experience_3"
+                                   name="experience_3"
+                                   placeholder="Event name - Role">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="experience_4">Experience 4</label>
+
+                            <input type="text" id="experience_4"
+                                   name="experience_4"
+                                   placeholder="Event name - Role">
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="experience_5">Experience 5</label>
+
+                            <input type="text" id="experience_5"
+                                   name="experience_5"
+                                   placeholder="Event name - Role">
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Emergency Contact -->
+
+                <section class="card" aria-labelledby="emergency-title">
+
+                    <h2 class="card-title" id="emergency-title">
+                        Emergency Contact
+                    </h2>
+
+                    <div class="contact-grid">
+
+                        <!-- Contact 1 -->
+
+                        <div class="contact-box">
+
+                            <h3 class="contact-title">Contact 1</h3>
+
+                            <div class="form-grid form-single">
+
+                                <div class="form-group">
+
+                                    <label for="ec1_name">
+                                        Name <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text" id="ec1_name"
+                                           name="ec1_name"
+                                           value="Ahmad bin Ismail">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec1_phone">
+                                        Phone <span class="required">*</span>
+                                    </label>
+
+                                    <input type="text" id="ec1_phone"
+                                           name="ec1_phone"
+                                           value="013-456 7890" required>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec1_occupation">Occupation</label>
+
+                                    <input type="text" id="ec1_occupation"
+                                           name="ec1_occupation"
+                                           value="Teacher">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec1_address">Address</label>
+
+                                    <textarea id="ec1_address"
+                                              name="ec1_address"
+                                              rows="2"></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- Contact 2 -->
+
+                        <div class="contact-box">
+
+                            <h3 class="contact-title">
+                                Contact 2
+                                <span class="optional-tag">Optional</span>
+                            </h3>
+
+                            <div class="form-grid form-single">
+
+                                <div class="form-group">
+
+                                    <label for="ec2_name">Name</label>
+
+                                    <input type="text" id="ec2_name"
+                                           name="ec2_name"
+                                           value="Siti binti Hassan">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec2_phone">Phone</label>
+
+                                    <input type="text" id="ec2_phone"
+                                           name="ec2_phone"
+                                           value="014-567 8901">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec2_occupation">Occupation</label>
+
+                                    <input type="text" id="ec2_occupation"
+                                           name="ec2_occupation">
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="ec2_address">Address</label>
+
+                                    <textarea id="ec2_address"
+                                              name="ec2_address"
+                                              rows="2"></textarea>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Consent -->
+
+                <section class="card" aria-labelledby="consent-title">
+
+                    <h2 class="card-title" id="consent-title">Consent</h2>
+
+                    <label class="option option-consent">
+
+                        <input type="checkbox" name="consent"
+                               value="agreed" checked>
+
+                        <span>
+                            I confirm that all information given is true and
+                            accurate. I agree to follow all rules and terms
+                            set by the organiser as a volunteer.
+                            <span class="required">*</span>
+                        </span>
+
+                    </label>
+
+                </section>
+
+                <!-- Action Buttons -->
+
+                <div class="form-actions">
+
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fa-solid fa-floppy-disk"></i>
+                        <span>Save</span>
+                    </button>
+
+                    <a href="my_profile.html" class="btn btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Volunteer | VolunteerHub Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <main class="main-content" id="main-content">
+
+        <!-- Breadcrumb -->
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="volunteer_list.html">
+                Volunteers
+            </a>
+
+            <span>/</span>
+
+            <a href="volunteer_details.html"
+               id="details-link">
+
+                Volunteer Details
+
+            </a>
+
+            <span>/</span>
+
+            <span>Delete</span>
+
+        </nav>
+
+        <!-- Page Header -->
+
+        <header class="page-header">
+
+            <div>
+
+                <p class="page-eyebrow">Admin Portal</p>
+
+                <h1 class="page-title">
+                    Delete Volunteer
+                </h1>
+
+                <p class="page-subtitle">
+                    This action cannot be undone.
+                </p>
+
+            </div>
+
+        </header>
+
+        <!-- Delete Confirmation -->
+
+        <section class="card confirm-wrap">
+
+            <div class="confirm-icon"
+                 aria-hidden="true">
+
+                <i class="fa-solid fa-user-xmark"></i>
+
+            </div>
+
+            <h2>
+                Are you sure you want to delete this volunteer?
+            </h2>
+
+            <p>
+                The account and all registrations of the volunteer below
+                will be permanently removed.
+            </p>
+
+            <!-- Volunteer Summary -->
+
+            <div class="confirm-summary">
+
+                <div>
+
+                    <span>Volunteer ID</span>
+
+                    <span id="volunteer-id"></span>
+
+                </div>
+
+                <div>
+
+                    <span>Name</span>
+
+                    <span id="volunteer-name"></span>
+
+                </div>
+
+                <div>
+
+                    <span>Email</span>
+
+                    <span id="volunteer-email"
+                          style="overflow-wrap:anywhere;"></span>
+
+                </div>
+
+                <div>
+
+                    <span>Phone</span>
+
+                    <span id="volunteer-phone"></span>
+
+                </div>
+
+                <div>
+
+                    <span>Registrations</span>
+
+                    <span id="registration-count"></span>
+
+                </div>
+
+            </div>
+
+            <!-- Warning -->
+
+            <div class="warning-note"
+                 role="alert">
+
+                <i class="fa-solid fa-triangle-exclamation"
+                   style="margin-top:3px;"></i>
+
+                <span>
+                    Deleting this volunteer may also affect registration
+                    history and related attendance records.
+                </span>
+
+            </div>
+
+            <!-- Confirmation Form -->
+
+            <form id="delete-volunteer-form">
+
+                <input type="hidden"
+                       name="volunteer_id"
+                       id="hidden-volunteer-id">
+
+                <div class="btn-row">
+
+                    <a href="volunteer_details.html"
+                       class="btn btn-outline"
+                       id="cancel-link">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit"
+                            class="btn btn-danger">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Yes, Delete
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+<script src="js/registration_data.js"></script>
+
+<script>
+
+    /* Load Admin Navigation */
+
+    loadAdminNavigation();
+
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+
+        link.classList.remove("is-active");
+
+        link.removeAttribute("aria-current");
+
+        if (link.getAttribute("href") === "volunteer_list.html") {
+
+            link.classList.add("is-active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
+
+    /* Retrieve Selected Volunteer */
+
+    const volunteer = getSelectedVolunteer();
+
+    if (!volunteer) {
+
+        document.getElementById("main-content").innerHTML = `
+
+            <section class="card">
+
+                <h1 class="page-title">
+                    Volunteer Not Found
+                </h1>
+
+                <p class="page-subtitle">
+                    The selected volunteer could not be found.
+                </p>
+
+                <div class="btn-row" style="margin-top:20px;">
+
+                    <a href="volunteer_list.html"
+                       class="btn btn-primary">
+
+                        Back to Volunteers
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        `;
+
+    } else {
+
+        /* Display Volunteer Information */
+
+        document.getElementById("volunteer-id").textContent =
+            volunteer.id;
+
+        document.getElementById("volunteer-name").textContent =
+            volunteer.name;
+
+        document.getElementById("volunteer-email").textContent =
+            volunteer.email;
+
+        document.getElementById("volunteer-phone").textContent =
+            volunteer.phone;
+
+        document.getElementById("hidden-volunteer-id").value =
+            volunteer.id;
+
+        /* Count Associated Registrations */
+
+        const registrationCount = registrationRecords.filter(
+
+            registration =>
+                registration.volunteerId === volunteer.id
+
+        ).length;
+
+        document.getElementById("registration-count").textContent =
+            registrationCount;
+
+        /* Cancel Returns to Correct Volunteer */
+
+        const detailsUrl =
+            "volunteer_details.html?id=" + volunteer.id;
+
+        document.getElementById("details-link").href =
+            detailsUrl;
+
+        document.getElementById("cancel-link").href =
+            detailsUrl;
+
+        /* Handle Delete Confirmation */
+
+        document.getElementById("delete-volunteer-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                window.location.href = "volunteer_list.html";
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

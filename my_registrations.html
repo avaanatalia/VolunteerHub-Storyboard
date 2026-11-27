@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Registrations | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+
+    <style>
+
+        /* Page Layout */
+
+        .vol-page {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            color: var(--deep);
+        }
+
+        .vol-page *,
+        .vol-page *::before,
+        .vol-page *::after {
+            box-sizing: border-box;
+        }
+
+        .vol-page .page-header {
+            margin-bottom: 0;
+        }
+
+        .vol-page .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: 0 6px 20px rgba(25, 58, 46, 0.04);
+        }
+
+        /* Filter Form */
+
+        .vol-page .filter-form {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) auto;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .vol-page .filter-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        /* Registration Table */
+
+        .vol-page .table-wrap {
+            overflow-x: auto;
+        }
+
+        .vol-page .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.92rem;
+        }
+
+        .vol-page .data-table th {
+            padding: 12px 14px;
+            text-align: left;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .vol-page .data-table td {
+            padding: 16px 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .vol-page .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .vol-page .data-table tbody tr:hover {
+            background: #FAFAF6;
+        }
+
+        .event-name {
+            display: block;
+            font-weight: 600;
+            color: var(--deep);
+        }
+
+        .registration-id {
+            display: block;
+            margin-top: 4px;
+            font-size: 0.75rem;
+            color: var(--muted);
+        }
+
+        .vol-page .row-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .vol-page .btn-sm {
+            min-height: 34px;
+            padding: 7px 14px;
+            font-size: 0.82rem;
+            border-radius: 10px;
+        }
+
+        .vol-page .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 99px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .vol-page .badge-success {
+            background: var(--sage);
+            color: var(--forest);
+        }
+
+        .vol-page .badge-warning {
+            background: #FFF1CC;
+            color: #8A6500;
+        }
+
+        .vol-page .badge-danger {
+            background: #FBE9E7;
+            color: #B3392F;
+        }
+
+        .vol-page .badge-muted {
+            background: #ECEDE6;
+            color: var(--muted);
+        }
+
+        .vol-page .data-table td[data-label="Date"] {
+            white-space: nowrap;
+        }
+
+        /* Table Footer */
+
+        .table-footer {
+            padding-top: 16px;
+            margin-top: 12px;
+            border-top: 1px solid var(--border);
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        /* Empty State */
+
+        .vol-page .empty-cell {
+            text-align: center !important;
+            color: var(--muted);
+            padding: 40px 14px !important;
+            display: table-cell !important;
+        }
+
+        /* Responsive Layout */
+
+        @media (max-width: 800px) {
+
+            .vol-page .filter-form {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .vol-page .data-table thead {
+                display: none;
+            }
+
+            .vol-page .data-table,
+            .vol-page .data-table tbody,
+            .vol-page .data-table tr,
+            .vol-page .data-table td {
+                display: block;
+                width: 100%;
+            }
+
+            .vol-page .data-table tr {
+                padding: 12px 0;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .vol-page .data-table td {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                padding: 8px 0;
+                border: none;
+                text-align: right;
+            }
+
+            .vol-page .data-table td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: var(--muted);
+                text-align: left;
+            }
+
+            .vol-page .card {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <!-- Mobile Navigation -->
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+
+            <span class="logo-mark" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                </svg>
+
+            </span>
+
+            <span class="logo-text">VolunteerHub</span>
+
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay"
+           aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+
+                <span class="logo-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="logo-text">VolunteerHub</span>
+
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close"
+                   aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <!-- Main Navigation -->
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+
+                        <i class="fa-solid fa-table-columns nav-icon"
+                           aria-hidden="true"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html" class="nav-link">
+
+                        <i class="fa-solid fa-magnifying-glass nav-icon"
+                           aria-hidden="true"></i>
+
+                        <span>Browse Events</span>
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html"
+                       class="nav-link is-active" aria-current="page">
+
+                        <i class="fa-solid fa-clipboard-list nav-icon"
+                           aria-hidden="true"></i>
+
+                        <span>My Registrations</span>
+
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html" class="nav-link">
+
+                        <i class="fa-solid fa-user-check nav-icon"
+                           aria-hidden="true"></i>
+
+                        <span>My Attendance</span>
+
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Profile and Logout -->
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+
+                    <span class="profile-name">Aina binti Ahmad</span>
+                    <span class="profile-role">Volunteer</span>
+
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+
+                <i class="fa-solid fa-right-from-bracket"
+                   aria-hidden="true"></i>
+
+                <span>Logout</span>
+
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="vol-page">
+
+            <!-- Page Header -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <p class="page-eyebrow">Volunteer Portal</p>
+
+                    <h1 class="page-title">My Registrations</h1>
+
+                    <p class="page-subtitle">
+                        Track and manage the events you have registered for.
+                    </p>
+
+                </div>
+
+            </header>
+
+            <!-- Filter Registrations -->
+
+            <section class="card" aria-label="Filter registrations">
+
+                <form action="my_registrations.html" method="get"
+                      class="filter-form">
+
+                    <div class="form-group">
+
+                        <label for="status">Status</label>
+
+                        <select id="status" name="status">
+
+                            <option value="">All</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Approved">Approved</option>
+                            <option value="Rejected">Rejected</option>
+                            <option value="Cancelled">Cancelled</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <button type="submit" class="btn btn-primary">
+
+                            <i class="fa-solid fa-filter"
+                               aria-hidden="true"></i>
+
+                            <span>Filter</span>
+
+                        </button>
+
+                        <a href="my_registrations.html" class="reset-link">
+                            Reset
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Registration List -->
+
+            <section class="card" aria-label="Registration list">
+
+                <div class="table-wrap">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Event</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="registration-table">
+
+                            <!-- Registration 1 -->
+
+                            <tr data-status="Approved">
+
+                                <td data-label="Event">
+
+                                    <div>
+
+                                        <span class="event-name">
+                                            Beach Cleanup
+                                        </span>
+
+                                        <span class="registration-id">
+                                            REG001
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <td data-label="Date">
+                                    12 Dec 2026
+                                </td>
+
+                                <td data-label="Location">
+                                    Pantai Morib, Selangor
+                                </td>
+
+                                <td data-label="Status">
+
+                                    <span class="badge badge-success">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Approved
+                                    </span>
+
+                                </td>
+
+                                <td data-label="Actions">
+
+                                    <div class="row-actions">
+
+                                        <a href="my_attendance.html"
+                                           class="btn btn-secondary btn-sm">
+                                            View Attendance
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Registration 2 -->
+
+                            <tr data-status="Approved">
+
+                                <td data-label="Event">
+
+                                    <div>
+
+                                        <span class="event-name">
+                                            Food Bank Drive
+                                        </span>
+
+                                        <span class="registration-id">
+                                            REG004
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <td data-label="Date">
+                                    14 Dec 2026
+                                </td>
+
+                                <td data-label="Location">
+                                    Dewan Seri Setia, Shah Alam
+                                </td>
+
+                                <td data-label="Status">
+
+                                    <span class="badge badge-success">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Approved
+                                    </span>
+
+                                </td>
+
+                                <td data-label="Actions">
+
+                                    <div class="row-actions">
+
+                                        <a href="my_attendance.html"
+                                           class="btn btn-secondary btn-sm">
+                                            View Attendance
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Registration 3 -->
+
+                            <tr data-status="Approved">
+
+                                <td data-label="Event">
+
+                                    <div>
+
+                                        <span class="event-name">
+                                            Reading Buddies
+                                        </span>
+
+                                        <span class="registration-id">
+                                            REG005
+                                        </span>
+
+                                    </div>
+
+                                </td>
+
+                                <td data-label="Date">
+                                    20 Dec 2026
+                                </td>
+
+                                <td data-label="Location">
+                                    Perpustakaan Awam Shah Alam
+                                </td>
+
+                                <td data-label="Status">
+
+                                    <span class="badge badge-success">
+                                        <i class="fa-solid fa-circle-check"></i>
+                                        Approved
+                                    </span>
+
+                                </td>
+
+                                <td data-label="Actions">
+
+                                    <div class="row-actions">
+
+                                        <a href="my_attendance.html"
+                                           class="btn btn-secondary btn-sm">
+                                            View Attendance
+                                        </a>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer" id="registration-count">
+                    Showing 3 of 3 registrations
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Filter the existing registration records.
+
+    const filterForm = document.querySelector(".filter-form");
+    const statusFilter = document.getElementById("status");
+    const tableBody = document.getElementById("registration-table");
+    const registrationCount = document.getElementById("registration-count");
+
+    const rows = Array.from(
+        tableBody.querySelectorAll("tr[data-status]")
+    );
+
+    filterForm.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        const selectedStatus = statusFilter.value;
+        let visibleCount = 0;
+
+        const oldEmptyRow = document.getElementById("empty-row");
+
+        if (oldEmptyRow) {
+            oldEmptyRow.remove();
+        }
+
+        rows.forEach(function (row) {
+
+            const matches =
+                selectedStatus === "" ||
+                row.dataset.status === selectedStatus;
+
+            row.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        if (visibleCount === 0) {
+
+            const emptyRow = document.createElement("tr");
+
+            emptyRow.id = "empty-row";
+
+            emptyRow.innerHTML =
+                '<td colspan="5" class="empty-cell">' +
+                'No registrations found for the selected status.' +
+                '</td>';
+
+            tableBody.appendChild(emptyRow);
+
+        }
+
+        registrationCount.textContent =
+            "Showing " + visibleCount + " of " +
+            rows.length + " registrations";
+
+    });
+
+</script>
+
+</body>
+</html>

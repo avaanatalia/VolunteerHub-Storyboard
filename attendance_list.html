@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Attendance | VolunteerHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navbar/navbar.css">
+
+    <style>
+        .main-content {
+            font-family: var(--font-sans);
+            color: var(--deep);
+        }
+
+        .main-content h1,
+        .main-content h2,
+        .main-content p {
+            margin: 0;
+        }
+
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .page-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .page-subtitle {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-bar .search {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .filter-bar .search i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            width: 100%;
+            height: 46px;
+            padding: 0 16px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--deep);
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            outline: none;
+        }
+
+        .filter-bar .search input {
+            padding-left: 42px;
+        }
+
+        .filter-bar select {
+            flex: 0 0 260px;
+            width: 260px;
+        }
+
+        .filter-bar input:focus,
+        .filter-bar select:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 4px rgba(221,233,201,.7);
+        }
+
+        .card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .detail-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .detail-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px 24px;
+        }
+
+        .detail-item dt {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .detail-item dd {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .stat-box {
+            background: var(--cream);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .stat-box + .stat-box {
+            margin-top: 12px;
+        }
+
+        .stat-num {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .progress {
+            height: 6px;
+            margin-top: 10px;
+            border-radius: 99px;
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            width: 16.7%;
+            background: var(--forest);
+            border-radius: 99px;
+        }
+
+        .table-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        .data-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--muted);
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tbody tr:hover {
+            background: #FAFAF6;
+        }
+
+        .cell-title {
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 11px;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-approved {
+            background: #E7F1E8;
+            color: #28613B;
+        }
+
+        .status-not-recorded {
+            background: #F1F1EC;
+            color: #6B756F;
+        }
+
+        .status-present {
+            background: #DDE9C9;
+            color: #204C3B;
+        }
+
+        .status-absent {
+            background: #F8DEDE;
+            color: #9B3434;
+        }
+
+        .table-footer {
+            padding: 14px 20px;
+            border-top: 1px solid var(--border);
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            height: 46px;
+            padding: 0 22px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-radius: 14px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--deep);
+        }
+
+        .btn-outline {
+            background: var(--white);
+            color: var(--forest);
+            border-color: var(--border);
+        }
+
+        .btn-outline:hover {
+            background: var(--cream);
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--sage);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 900px) {
+            .detail-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .detail-list {
+                grid-template-columns: 1fr;
+            }
+
+            .filter-bar select {
+                flex: 1 1 100%;
+                width: 100%;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="admin_dashboard.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <i class="fa-solid fa-heart"></i>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- ADMIN SIDEBAR -->
+    <aside class="sidebar" aria-label="Admin sidebar">
+
+        <div class="sidebar-brand">
+            <a href="admin_dashboard.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <i class="fa-solid fa-heart"></i>
+                </span>
+                <span class="logo-text">VolunteerHub</span>
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Admin main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="admin_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="event_list.html" class="nav-link">
+                        <i class="fa-solid fa-calendar-days nav-icon"></i>
+                        <span>Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="registration_list.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="volunteer_list.html" class="nav-link">
+                        <i class="fa-solid fa-users nav-icon"></i>
+                        <span>Volunteers</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="attendance_list.html"
+                       class="nav-link is-active" aria-current="page">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <div class="profile-card" aria-label="Administrator account">
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Admin User</span>
+                    <span class="profile-role">Admin</span>
+                </span>
+            </div>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content">
+
+        <div class="page-header">
+            <div>
+                <p class="page-eyebrow">Attendance Management</p>
+                <h1 class="page-title">Manage Attendance</h1>
+                <p class="page-subtitle">
+                    View and record attendance for approved volunteers.
+                </p>
+            </div>
+        </div>
+
+        <!-- SEARCH AND EVENT FILTER -->
+        <form class="filter-bar" action="#" method="get">
+
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search"
+                       name="q"
+                       placeholder="Search volunteers by name or ID"
+                       aria-label="Search volunteers">
+            </div>
+
+            <select name="event" aria-label="Select event">
+                <option value="">Select an event</option>
+                <option value="EVT001" selected>Beach Cleanup</option>
+                <option value="EVT002">Food Bank Drive</option>
+                <option value="EVT004">Reading Buddies</option>
+            </select>
+
+        </form>
+
+        <!-- EVENT DETAILS AND SUMMARY -->
+        <div class="detail-layout">
+
+            <section class="card">
+
+                <h2 class="card-title">Beach Cleanup</h2>
+                <p class="card-sub">Selected event details</p>
+
+                <dl class="detail-list">
+
+                    <div class="detail-item">
+                        <dt>Event ID</dt>
+                        <dd>EVT001</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Date</dt>
+                        <dd>12 December 2026</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Time</dt>
+                        <dd>8:00 AM – 12:00 PM</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Location</dt>
+                        <dd>Pantai Morib, Selangor</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <section class="card">
+
+                <h2 class="card-title">Attendance Summary</h2>
+                <p class="card-sub">Approved volunteers for this event</p>
+
+                <div class="stat-box">
+                    <div class="stat-num">18</div>
+                    <div class="stat-label">Approved Volunteers</div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-num">3 / 18</div>
+                    <div class="stat-label">Attendance Recorded</div>
+
+                    <div class="progress">
+                        <span></span>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- APPROVED VOLUNTEER LIST -->
+        <section class="card" style="margin-top: 20px;">
+
+            <h2 class="card-title">Approved Volunteer List</h2>
+
+            <p class="card-sub">
+                Only volunteers with an approved registration are displayed.
+            </p>
+
+            <div class="table-card">
+
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+                            <tr>
+                                <th>Volunteer ID</th>
+                                <th>Volunteer</th>
+                                <th>Contact</th>
+                                <th>Registration Status</th>
+                                <th>Attendance</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>VOL001</td>
+                                <td>
+                                    <span class="cell-title">Aina binti Ahmad</span>
+                                </td>
+                                <td>aina.ahmad@example.com</td>
+                                <td>
+                                    <span class="status status-approved">Approved</span>
+                                </td>
+                                <td>
+                                    <span class="status status-present">Present</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>VOL002</td>
+                                <td>
+                                    <span class="cell-title">Daniel Lim</span>
+                                </td>
+                                <td>daniel.lim@example.com</td>
+                                <td>
+                                    <span class="status status-approved">Approved</span>
+                                </td>
+                                <td>
+                                    <span class="status status-present">Present</span>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>VOL003</td>
+                                <td>
+                                    <span class="cell-title">Farah Nadia</span>
+                                </td>
+                                <td>farah.nadia@example.com</td>
+                                <td>
+                                    <span class="status status-approved">Approved</span>
+                                </td>
+                                <td>
+                                    <span class="status status-absent">Absent</span>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="table-footer">
+                    <span>Showing 3 of 18 approved volunteers</span>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="attendance_report.html" class="btn btn-outline">
+                    Attendance Report
+                </a>
+
+                <a href="mark_attendance.html" class="btn btn-primary">
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                    Mark Attendance
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delete Event | VolunteerHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="event_list.html">Events</a>
+
+            <span>/</span>
+
+            <a href="event_details.html" id="details-link">
+                Event Details
+            </a>
+
+            <span>/</span>
+
+            <span>Delete</span>
+
+        </nav>
+
+        <!-- Delete Confirmation -->
+
+        <div class="card confirm-wrap">
+
+            <div class="confirm-icon" aria-hidden="true">
+
+                <i class="fa-solid fa-trash"></i>
+
+            </div>
+
+            <h2>Delete This Event?</h2>
+
+            <p>
+                You are about to permanently delete the event below.
+                This action cannot be undone.
+            </p>
+
+            <!-- Selected Event Information -->
+
+            <div class="confirm-summary">
+
+                <div>
+                    <span>Event ID</span>
+                    <span id="event-id"></span>
+                </div>
+
+                <div>
+                    <span>Title</span>
+                    <span id="event-name"></span>
+                </div>
+
+                <div>
+                    <span>Date</span>
+                    <span id="event-date"></span>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <span id="event-location"></span>
+                </div>
+
+                <div>
+                    <span>Approved Volunteers</span>
+                    <span id="event-volunteers"></span>
+                </div>
+
+            </div>
+
+            <!-- Warning -->
+
+            <div class="warning-note" role="alert">
+
+                <i class="fa-solid fa-triangle-exclamation"
+                   aria-hidden="true"
+                   style="margin-top:3px;"></i>
+
+                <span>
+                    All registrations linked to this event will also
+                    be removed. Related attendance records may be affected.
+                </span>
+
+            </div>
+
+            <!-- Confirmation Form -->
+
+            <form id="delete-event-form">
+
+                <input type="hidden"
+                       name="event_id"
+                       id="hidden-id">
+
+                <div class="btn-row">
+
+                    <a href="event_list.html"
+                       class="btn btn-outline">
+
+                        Cancel
+
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Yes, Delete Event
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+
+<script>
+
+    loadAdminNavigation();
+
+    const selectedEvent = getSelectedEvent();
+
+    if (!selectedEvent) {
+
+        showEventNotFound();
+
+    } else {
+
+        document.getElementById("event-id").textContent =
+            selectedEvent.id;
+
+        document.getElementById("event-name").textContent =
+            selectedEvent.name;
+
+        document.getElementById("event-date").textContent =
+            formatEventDate(selectedEvent.date);
+
+        document.getElementById("event-location").textContent =
+            selectedEvent.location;
+
+        document.getElementById("event-volunteers").textContent =
+            selectedEvent.approved;
+
+        document.getElementById("hidden-id").value =
+            selectedEvent.id;
+
+        document.getElementById("details-link").href =
+            "event_details.html?id=" + selectedEvent.id;
+
+        document.getElementById("delete-event-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                window.location.href = "event_list.html";
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

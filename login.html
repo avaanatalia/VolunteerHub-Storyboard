@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In | VolunteerHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+
+    <!-- Left: Branding -->
+    <section class="brand-panel">
+      <div class="brand-circle brand-circle--one" aria-hidden="true"></div>
+      <div class="brand-circle brand-circle--two" aria-hidden="true"></div>
+
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+        </span>
+        <span class="logo-text">VolunteerHub</span>
+      </a>
+
+      <div class="brand-content">
+        <p class="eyebrow">Volunteer Management System</p>
+        <h1 class="headline">
+          Make a <em>difference</em>, one helping <em>hand</em> at a time.
+        </h1>
+        <p class="description">
+          Connect with meaningful opportunities. Give your time. Make an impact.
+        </p>
+
+        <div class="illustration" aria-hidden="true">
+          <div class="activity-card">
+            <div class="activity-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6 9 17l-5-5"/>
+              </svg>
+            </div>
+            <div class="activity-info">
+              <span class="activity-label">Community Food Drive</span>
+              <span class="activity-meta">Sat, 9:00 AM &middot; 24 volunteers</span>
+              <span class="activity-bar"><span class="activity-bar-fill"></span></span>
+            </div>
+          </div>
+
+          <div class="mini-card">
+            <span class="mini-dot"></span>
+            <span>128 hours given this week</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="brand-footer">Small actions. Meaningful impact.</p>
+    </section>
+
+    <!-- Right: Login form -->
+    <section class="form-panel">
+      <div class="form-wrap">
+        <span class="portal-label">Volunteer Portal</span>
+        <p class="step">01 / Sign in</p>
+
+        <h2 class="form-title">Welcome back.</h2>
+        <p class="form-subtitle">Sign in to continue your volunteering journey.</p>
+
+        <form action="#" method="post" class="login-form">
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <div class="field-row">
+              <label for="password">Password</label>
+              <a href="#" class="link-muted">Forgot password?</a>
+            </div>
+            <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <span>Sign in</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="register">New here? <a href="#">Create an account</a></p>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

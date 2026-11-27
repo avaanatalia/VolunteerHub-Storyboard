@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | VolunteerHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="event_list.html">Events</a>
+            <span>/</span>
+            <span>Event Details</span>
+        </nav>
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="page-eyebrow" id="event-id"></p>
+
+                <h1 class="page-title" id="event-name"></h1>
+
+                <p class="page-subtitle">
+                    <span class="badge" id="event-status"></span>
+                </p>
+
+            </div>
+
+            <div class="btn-row">
+
+                <a id="edit-link" href="edit_event.html"
+                   class="btn btn-outline">
+
+                    <i class="fa-solid fa-pen"></i>
+                    Edit
+
+                </a>
+
+                <a id="delete-link" href="delete_event.html"
+                   class="btn btn-reject">
+
+                    <i class="fa-solid fa-trash"></i>
+                    Delete
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Event Details -->
+
+        <div class="detail-layout">
+
+            <section class="card" aria-labelledby="info-title">
+
+                <h2 class="card-title" id="info-title">
+                    Event Information
+                </h2>
+
+                <p class="card-sub">
+                    Everything volunteers see about this event.
+                </p>
+
+                <dl class="detail-list">
+
+                    <div class="detail-item">
+                        <dt>Category</dt>
+                        <dd id="event-category"></dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Date</dt>
+                        <dd id="event-date"></dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Time</dt>
+                        <dd id="event-time"></dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Location</dt>
+                        <dd id="event-location"></dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Created On</dt>
+                        <dd>—</dd>
+                    </div>
+
+                    <div class="detail-item">
+                        <dt>Last Updated</dt>
+                        <dd>—</dd>
+                    </div>
+
+                    <div class="detail-item full">
+                        <dt>Description</dt>
+                        <dd id="event-description"></dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- Capacity Summary -->
+
+            <aside class="stack" aria-label="Event summary">
+
+                <section class="card">
+
+                    <h2 class="card-title">Capacity</h2>
+
+                    <p class="card-sub">
+                        Approved volunteers vs. available slots.
+                    </p>
+
+                    <div class="stat-box">
+
+                        <div class="stat-num" id="event-capacity"></div>
+
+                        <div class="stat-label">
+                            Approved Volunteers
+                        </div>
+
+                        <div class="progress">
+                            <span id="capacity-progress"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <div class="stat-num" id="event-pending"></div>
+
+                        <div class="stat-label">
+                            Pending Approval
+                        </div>
+
+                    </div>
+
+                    <div class="btn-row" style="margin-top:18px;">
+
+                        <a href="registration_list.html"
+                           class="btn btn-primary btn-sm"
+                           style="width:100%;">
+
+                            View Registrations
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+
+<script>
+
+    loadAdminNavigation();
+
+    const selectedEvent = getSelectedEvent();
+
+    if (!selectedEvent) {
+
+        showEventNotFound();
+
+    } else {
+
+        document.getElementById("event-id").textContent =
+            selectedEvent.id;
+
+        document.getElementById("event-name").textContent =
+            selectedEvent.name;
+
+        const statusBadge =
+            document.getElementById("event-status");
+
+        statusBadge.textContent = selectedEvent.status;
+
+        statusBadge.classList.add(
+            "badge-" + selectedEvent.status.toLowerCase()
+        );
+
+        document.getElementById("event-category").textContent =
+            selectedEvent.category;
+
+        document.getElementById("event-date").textContent =
+            formatEventDate(selectedEvent.date);
+
+        document.getElementById("event-time").textContent =
+            formatEventTime(selectedEvent.start) + " – " +
+            formatEventTime(selectedEvent.end);
+
+        document.getElementById("event-location").textContent =
+            selectedEvent.location;
+
+        document.getElementById("event-description").textContent =
+            selectedEvent.description;
+
+        document.getElementById("event-capacity").textContent =
+            selectedEvent.approved + " / " + selectedEvent.capacity;
+
+        document.getElementById("event-pending").textContent =
+            selectedEvent.pending;
+
+        document.getElementById("capacity-progress").style.width =
+            (selectedEvent.approved / selectedEvent.capacity * 100) + "%";
+
+        document.getElementById("edit-link").href =
+            "edit_event.html?id=" + selectedEvent.id;
+
+        document.getElementById("delete-link").href =
+            "delete_event.html?id=" + selectedEvent.id;
+
+    }
+
+</script>
+
+</body>
+</html>

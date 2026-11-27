@@ -1,0 +1,793 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Volunteer Details | VolunteerHub Admin</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+
+    <style>
+
+        .volunteer-page {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .volunteer-page .page-header {
+            margin-bottom: 0;
+        }
+
+        .profile-summary {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .volunteer-avatar {
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--sage);
+            color: var(--forest);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .volunteer-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .volunteer-id {
+            margin-top: 5px !important;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        .profile-status {
+            margin-left: auto;
+        }
+
+        .badge-complete,
+        .badge-approved {
+            background: var(--sage);
+            color: var(--forest);
+        }
+
+        .badge-incomplete,
+        .badge-pending {
+            background: #FFF1D6;
+            color: #8A5A00;
+        }
+
+        .badge-rejected {
+            background: #FCEEEC;
+            color: #B3261E;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            align-items: start;
+        }
+
+        .info-grid .card {
+            min-width: 0;
+        }
+
+        .detail-list dd {
+            overflow-wrap: anywhere;
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.88rem;
+        }
+
+        .data-table th {
+            text-align: left;
+            padding: 14px 12px;
+            color: var(--muted);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 16px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-footer {
+            margin-top: 18px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 1000px) {
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .profile-summary {
+                flex-wrap: wrap;
+            }
+
+            .profile-status {
+                margin-left: 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <div id="admin-navigation"></div>
+
+    <main class="main-content" id="main-content">
+
+        <div class="volunteer-page">
+
+            <!-- Breadcrumb -->
+
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+
+                <a href="volunteer_list.html">Volunteers</a>
+
+                <span>/</span>
+
+                <span>Volunteer Details</span>
+
+            </nav>
+
+            <!-- Page Header -->
+
+            <header class="page-header">
+
+                <div>
+
+                    <p class="page-eyebrow">Admin Portal</p>
+
+                    <h1 class="page-title">Volunteer Details</h1>
+
+                    <p class="page-subtitle">
+                        View volunteer information.
+                    </p>
+
+                </div>
+
+                <div class="btn-row">
+
+                    <a href="edit_volunteer.html"
+                       class="btn btn-outline"
+                       id="edit-link">
+
+                        <i class="fa-solid fa-pen"></i>
+
+                        Edit
+
+                    </a>
+
+                    <a href="delete_volunteer.html"
+                       class="btn btn-reject"
+                       id="delete-link">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                        Delete
+
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Profile Summary -->
+
+            <section class="card profile-summary">
+
+                <div class="volunteer-avatar"
+                     id="volunteer-avatar"></div>
+
+                <div>
+
+                    <p class="volunteer-name"
+                       id="volunteer-name"></p>
+
+                    <p class="volunteer-id"
+                       id="volunteer-id"></p>
+
+                </div>
+
+                <div class="profile-status">
+
+                    <p class="stat-label"
+                       style="margin-bottom:6px;">
+
+                        Profile Status
+
+                    </p>
+
+                    <span class="badge"
+                          id="profile-status"></span>
+
+                </div>
+
+            </section>
+
+            <div class="info-grid">
+
+                <!-- Account Information -->
+
+                <section class="card">
+
+                    <h2 class="card-title">Account</h2>
+
+                    <p class="card-sub">
+                        Volunteer account information.
+                    </p>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item full">
+
+                            <dt>Full Name (as per IC)</dt>
+
+                            <dd id="full-name"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>IC Number</dt>
+
+                            <dd id="ic-number"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Phone Number</dt>
+
+                            <dd id="phone"></dd>
+
+                        </div>
+
+                        <div class="detail-item full">
+
+                            <dt>Email</dt>
+
+                            <dd id="email"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+                <!-- Personal Information -->
+
+                <section class="card">
+
+                    <h2 class="card-title">
+                        Personal Information
+                    </h2>
+
+                    <p class="card-sub">
+                        Personal details from the volunteer profile.
+                    </p>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item">
+
+                            <dt>Gender</dt>
+
+                            <dd id="gender"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Date of Birth</dt>
+
+                            <dd id="dob"></dd>
+
+                        </div>
+
+                        <div class="detail-item full">
+
+                            <dt>Home Address</dt>
+
+                            <dd id="address"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Shirt Size</dt>
+
+                            <dd id="shirt-size"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Blood Type</dt>
+
+                            <dd id="blood-type"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Religion</dt>
+
+                            <dd id="religion"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Race</dt>
+
+                            <dd id="race"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+                <!-- Skills and Availability -->
+
+                <section class="card">
+
+                    <h2 class="card-title">
+                        Skills &amp; Availability
+                    </h2>
+
+                    <p class="card-sub">
+                        Volunteer skills and preferred availability.
+                    </p>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item full">
+
+                            <dt>Skills</dt>
+
+                            <dd id="skills"></dd>
+
+                        </div>
+
+                        <div class="detail-item full">
+
+                            <dt>Availability</dt>
+
+                            <dd id="availability"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+                <!-- Emergency Contact -->
+
+                <section class="card">
+
+                    <h2 class="card-title">
+                        Emergency Contact
+                    </h2>
+
+                    <p class="card-sub">
+                        Contact person in case of emergency.
+                    </p>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item full">
+
+                            <dt>Name</dt>
+
+                            <dd id="emergency-name"></dd>
+
+                        </div>
+
+                        <div class="detail-item full">
+
+                            <dt>Phone</dt>
+
+                            <dd id="emergency-phone"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+            </div>
+
+            <!-- Registration History -->
+
+            <section class="card">
+
+                <h2 class="card-title">
+                    Registration History
+                </h2>
+
+                <p class="card-sub">
+                    Events registered by this volunteer.
+                </p>
+
+                <div class="table-scroll">
+
+                    <table class="data-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Event</th>
+
+                                <th>Date</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="registration-history"></tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="table-footer"
+                   id="registration-count"></p>
+
+            </section>
+
+            <!-- Back Button -->
+
+            <div class="btn-row">
+
+                <a href="volunteer_list.html"
+                   class="btn btn-outline">
+
+                    <i class="fa-solid fa-arrow-left"></i>
+
+                    Back to List
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+<script src="js/registration_data.js"></script>
+
+<script>
+
+    /* Load Admin Navigation */
+
+    loadAdminNavigation();
+
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+
+        link.classList.remove("is-active");
+
+        link.removeAttribute("aria-current");
+
+        if (link.getAttribute("href") === "volunteer_list.html") {
+
+            link.classList.add("is-active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
+
+    /* Retrieve Selected Volunteer */
+
+    const volunteer = getSelectedVolunteer();
+
+    /* Additional Profile Information */
+
+    const personalProfiles = {
+
+        VOL001: {
+
+            ic: "010512-10-1234",
+
+            gender: "Female",
+
+            dob: "2001-05-12",
+
+            address:
+                "No. 12, Jalan Melati 3, Taman Melati, 40150 Shah Alam, Selangor",
+
+            blood: "B+",
+
+            religion: "Islam",
+
+            race: "Malay",
+
+            skills:
+                "First aid, Event crew, Photography, Public speaking",
+
+            availability: "Weekends"
+
+        },
+
+        VOL002: {
+
+            ic: "—",
+
+            gender: "Male",
+
+            dob: "—",
+
+            address: "Shah Alam, Selangor",
+
+            blood: "—",
+
+            religion: "—",
+
+            race: "—",
+
+            skills: "Driving, Event crew",
+
+            availability: "Weekends"
+
+        },
+
+        VOL003: {
+
+            ic: "—",
+
+            gender: "Female",
+
+            dob: "—",
+
+            address: "Shah Alam, Selangor",
+
+            blood: "—",
+
+            religion: "—",
+
+            race: "—",
+
+            skills: "Teaching, Cooking",
+
+            availability: "Both"
+
+        }
+
+    };
+
+    if (!volunteer) {
+
+        document.getElementById("main-content").innerHTML = `
+
+            <section class="card">
+
+                <h1 class="page-title">
+                    Volunteer Not Found
+                </h1>
+
+                <p class="page-subtitle">
+                    The selected volunteer could not be found.
+                </p>
+
+                <div class="btn-row" style="margin-top:20px;">
+
+                    <a href="volunteer_list.html"
+                       class="btn btn-primary">
+
+                        Back to Volunteers
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        `;
+
+    } else {
+
+        const profile = personalProfiles[volunteer.id];
+
+        /* Profile Summary */
+
+        const nameParts = volunteer.name.trim().split(/\s+/);
+
+        document.getElementById("volunteer-avatar").textContent =
+            nameParts[0].charAt(0) +
+            nameParts[nameParts.length - 1].charAt(0);
+
+        document.getElementById("volunteer-name").textContent =
+            volunteer.name;
+
+        document.getElementById("volunteer-id").textContent =
+            volunteer.id;
+
+        const statusBadge =
+            document.getElementById("profile-status");
+
+        statusBadge.textContent = volunteer.profileStatus;
+
+        statusBadge.classList.add(
+            "badge-" + volunteer.profileStatus.toLowerCase()
+        );
+
+        /* Account Information */
+
+        document.getElementById("full-name").textContent =
+            volunteer.name;
+
+        document.getElementById("ic-number").textContent =
+            profile.ic;
+
+        document.getElementById("email").textContent =
+            volunteer.email;
+
+        document.getElementById("phone").textContent =
+            volunteer.phone;
+
+        /* Personal Information */
+
+        document.getElementById("gender").textContent =
+            profile.gender;
+
+        document.getElementById("dob").textContent =
+            profile.dob === "—"
+                ? "—"
+                : formatEventDate(profile.dob);
+
+        document.getElementById("address").textContent =
+            profile.address;
+
+        document.getElementById("shirt-size").textContent =
+            volunteer.shirtSize;
+
+        document.getElementById("blood-type").textContent =
+            profile.blood;
+
+        document.getElementById("religion").textContent =
+            profile.religion;
+
+        document.getElementById("race").textContent =
+            profile.race;
+
+        /* Skills and Availability */
+
+        document.getElementById("skills").textContent =
+            profile.skills;
+
+        document.getElementById("availability").textContent =
+            profile.availability;
+
+        /* Emergency Contact */
+
+        document.getElementById("emergency-name").textContent =
+            volunteer.emergencyName;
+
+        document.getElementById("emergency-phone").textContent =
+            volunteer.emergencyPhone;
+
+        /* Edit and Delete Links */
+
+        document.getElementById("edit-link").href =
+            "edit_volunteer.html?id=" + volunteer.id;
+
+        document.getElementById("delete-link").href =
+            "delete_volunteer.html?id=" + volunteer.id;
+
+        /* Registration History */
+
+        const registrations = registrationRecords.filter(
+            registration =>
+                registration.volunteerId === volunteer.id
+        );
+
+        const tableBody =
+            document.getElementById("registration-history");
+
+        if (registrations.length === 0) {
+
+            tableBody.innerHTML = `
+
+                <tr>
+
+                    <td colspan="3">
+                        No registrations yet.
+                    </td>
+
+                </tr>
+
+            `;
+
+        } else {
+
+            tableBody.innerHTML = registrations.map(registration => {
+
+                const event =
+                    getEventById(registration.eventId);
+
+                return `
+
+                    <tr>
+
+                        <td>${event.name}</td>
+
+                        <td>${formatEventDate(event.date)}</td>
+
+                        <td>
+
+                            <span class="badge badge-${registration.status.toLowerCase()}">
+
+                                ${registration.status}
+
+                            </span>
+
+                        </td>
+
+                    </tr>
+
+                `;
+
+            }).join("");
+
+        }
+
+        document.getElementById("registration-count").textContent =
+            "Showing " + registrations.length + " registrations";
+
+    }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+/* ==========================================================================
+   VolunteerHub – Shared Sidebar Navigation
+   Used by: admin-navbar.html and volunteer-navbar.html
+   ========================================================================== */
+
+:root {
+  --forest: #204C3B;
+  --deep: #193A2E;
+  --cream: #F5F5EF;
+  --sage: #DDE9C9;
+  --white: #FFFFFF;
+  --muted: #777A73;
+  --border: #E3E4DC;
+
+  --font-sans: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --sidebar-width: 270px;
+}
+
+/* ---------- Base (scoped so it will not break page-specific styles) ---------- */
+
+body {
+  margin: 0;
+}
+
+.app-layout,
+.app-layout *,
+.app-layout *::before,
+.app-layout *::after {
+  box-sizing: border-box;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--deep);
+  background: var(--cream);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-layout a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-layout ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-layout p {
+  margin: 0;
+}
+
+/* ---------- Main content area (members place their page content here) ---------- */
+
+.main-content {
+  min-width: 0;
+  padding: 36px 40px;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--forest);
+  color: var(--white) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 28px 20px 20px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+/* Brand */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 28px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--forest);
+  color: var(--white);
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  flex: 1;
+}
+
+.nav-label {
+  padding: 0 16px;
+  margin-bottom: 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.nav-link:hover {
+  background: var(--cream);
+  color: var(--deep);
+}
+
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
+  background: var(--forest);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.nav-link.is-active:hover,
+.nav-link[aria-current="page"]:hover {
+  background: var(--deep);
+  color: var(--white);
+}
+
+/* Profile + logout */
+
+.sidebar-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--cream);
+  transition: border-color 0.2s ease;
+}
+
+.profile-card:hover {
+  border-color: #D5D8C9;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest);
+  font-size: 1rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-name {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--deep);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-role {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--forest);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.logout-link:hover {
+  background: var(--cream);
+  border-color: #CFD1C6;
+}
+
+/* Focus styles */
+
+.nav-link:focus-visible,
+.logo:focus-visible,
+.profile-card:focus-visible,
+.logout-link:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile-only elements (hidden on desktop) ---------- */
+
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-bar,
+.nav-overlay,
+.sidebar-close {
+  display: none;
+}
+
+.nav-burger,
+.sidebar-close {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--deep);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-burger:hover,
+.sidebar-close:hover {
+  background: var(--cream);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Small laptops / large tablets */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .sidebar {
+    padding: 24px 16px 16px;
+  }
+
+  .main-content {
+    padding: 28px 28px;
+  }
+}
+
+/* Tablets and phones: sidebar becomes an off-canvas drawer (CSS only) */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+  }
+
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-burger {
+    display: grid;
+  }
+
+  .sidebar-close {
+    display: grid;
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: block;
+    background: rgba(25, 58, 46, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 280px;
+    max-width: 85vw;
+    height: 100%;
+    padding: 24px 18px 18px;
+    border-right: 1px solid var(--border);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .nav-toggle:checked ~ .nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s linear 0s;
+  }
+
+  .nav-toggle:focus-visible ~ .mobile-bar .nav-burger {
+    outline: 3px solid var(--sage);
+    outline-offset: 2px;
+  }
+
+  .main-content {
+    padding: 24px 20px 40px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 400px) {
+  .mobile-bar {
+    padding: 10px 16px;
+  }
+
+  .main-content {
+    padding: 20px 16px 32px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-layout *,
+  .app-layout *::before,
+  .app-layout *::after {
+    transition: none !important;
+  }
+}

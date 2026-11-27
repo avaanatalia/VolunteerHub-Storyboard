@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Attendance | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="navbar/navbar.css">
+
+    <style>
+        /* Page Header */
+
+        .main-content {
+            font-family: var(--font-sans);
+            color: var(--deep);
+        }
+
+        .main-content h1,
+        .main-content h2,
+        .main-content p {
+            margin: 0;
+        }
+
+        .page-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .page-eyebrow {
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .page-subtitle {
+            margin-top: 8px;
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        /* Welcome Card */
+
+        .welcome-card {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 24px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--white);
+        }
+
+        .welcome-icon {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: var(--sage);
+            color: var(--forest);
+            font-size: 1.2rem;
+        }
+
+        .welcome-card h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .welcome-card p {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Attendance Summary */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .stat-icon {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            background: var(--cream);
+            color: var(--forest);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1.2;
+        }
+
+        .stat-description {
+            margin-top: 5px;
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .stat-present .stat-icon {
+            background: #E7F1E8;
+            color: #28613B;
+        }
+
+        .stat-absent .stat-icon {
+            background: #FCEEEC;
+            color: #B3261E;
+        }
+
+        .stat-rate .stat-icon {
+            background: var(--sage);
+            color: var(--forest);
+        }
+
+        /* Attendance Rate */
+
+        .rate-card {
+            padding: 24px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            background: var(--white);
+        }
+
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .card-sub {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .rate-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 18px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .rate-track {
+            width: 100%;
+            height: 10px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: var(--cream);
+        }
+
+        .rate-fill {
+            width: 66.7%;
+            height: 100%;
+            background: var(--forest);
+            border-radius: 99px;
+        }
+
+        .rate-note {
+            margin-top: 10px !important;
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* Filter Bar */
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group {
+            flex: 1 1 240px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--deep);
+        }
+
+        .filter-group select {
+            width: 100%;
+            height: 44px;
+            padding: 0 14px;
+            background: var(--white);
+            color: var(--deep);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .filter-group select:focus {
+            border-color: var(--forest);
+            box-shadow: 0 0 0 4px rgba(221,233,201,.7);
+        }
+
+        /* Attendance Table */
+
+        .table-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+        }
+
+        .table-heading {
+            padding: 24px 24px 18px;
+        }
+
+        .table-heading h2 {
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .table-heading p {
+            margin-top: 5px;
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+
+        .table-scroll {
+            overflow-x: auto;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        .data-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            background: var(--cream);
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            padding: 16px 20px;
+            font-size: 0.88rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .data-table tbody tr:hover {
+            background: #FAFAF6;
+        }
+
+        .event-name {
+            font-weight: 600;
+        }
+
+        /* Status Labels */
+
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 99px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .status-present {
+            background: #E7F1E8;
+            color: #28613B;
+        }
+
+        .status-absent {
+            background: #FCEEEC;
+            color: #B3261E;
+        }
+
+        .table-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 20px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* Information Note */
+
+        .info-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 22px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #EAF0E5;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--deep);
+        }
+
+        .info-note i {
+            color: var(--forest);
+            margin-top: 3px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .rate-card {
+                padding: 20px;
+            }
+
+            .filter-group {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">
+        Skip to main content
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+
+            <span class="logo-mark" aria-hidden="true">
+
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                </svg>
+
+            </span>
+
+            <span class="logo-text">VolunteerHub</span>
+
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay"
+           aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+
+                <span class="logo-mark" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor"
+                         stroke-width="2" stroke-linecap="round"
+                         stroke-linejoin="round">
+
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+
+                    </svg>
+
+                </span>
+
+                <span class="logo-text">VolunteerHub</span>
+
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close"
+                   aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <!-- Volunteer Navigation -->
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html" class="nav-link">
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+                        <span>Browse Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>My Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html"
+                       class="nav-link is-active"
+                       aria-current="page">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <!-- Volunteer Profile and Logout -->
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Aina binti Ahmad</span>
+                    <span class="profile-role">Volunteer</span>
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <!-- Page Heading -->
+
+        <div class="page-header">
+
+            <div>
+                <p class="page-eyebrow">Volunteer Portal</p>
+
+                <h1 class="page-title">My Attendance</h1>
+
+                <p class="page-subtitle">
+                    View your attendance history and participation record.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Welcome Message -->
+
+        <section class="welcome-card">
+
+            <div class="welcome-icon">
+                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+            </div>
+
+            <div>
+                <h2>Hello, Aina binti Ahmad!</h2>
+
+                <p>
+                    Here is an overview of your attendance across registered events.
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Personal Attendance Summary -->
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span class="stat-icon">
+                        <i class="fa-solid fa-calendar-check"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">3</div>
+
+                <p class="stat-description">
+                    Total Recorded Attendance
+                </p>
+
+            </div>
+
+            <div class="stat-card stat-present">
+
+                <div class="stat-top">
+                    <span class="stat-icon">
+                        <i class="fa-solid fa-user-check"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">2</div>
+
+                <p class="stat-description">Present</p>
+
+            </div>
+
+            <div class="stat-card stat-absent">
+
+                <div class="stat-top">
+                    <span class="stat-icon">
+                        <i class="fa-solid fa-user-xmark"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">1</div>
+
+                <p class="stat-description">Absent</p>
+
+            </div>
+
+            <div class="stat-card stat-rate">
+
+                <div class="stat-top">
+                    <span class="stat-icon">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </span>
+                </div>
+
+                <div class="stat-number">66.7%</div>
+
+                <p class="stat-description">
+                    Attendance Percentage
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Attendance Percentage -->
+
+        <section class="rate-card">
+
+            <h2 class="card-title">My Attendance Rate</h2>
+
+            <p class="card-sub">
+                Your attendance rate is based on the number of events
+                you attended out of all events with recorded attendance.
+            </p>
+
+            <div class="rate-heading">
+                <span>Attendance Percentage</span>
+                <span>66.7%</span>
+            </div>
+
+            <div class="rate-track">
+                <div class="rate-fill"></div>
+            </div>
+
+            <p class="rate-note">
+                You attended 2 out of 3 events with recorded attendance.
+            </p>
+
+        </section>
+
+        <!-- Attendance History -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <h2>Attendance History</h2>
+
+                <p>
+                    View your recorded attendance for registered events.
+                </p>
+
+            </div>
+
+            <!-- Filters -->
+
+            <form class="filter-bar" style="padding: 0 24px;">
+
+                <div class="filter-group">
+
+                    <label for="event-filter">Filter by Event</label>
+
+                    <select id="event-filter" name="event">
+
+                        <option value="all">All Events</option>
+                        <option value="EVT001">Beach Cleanup</option>
+                        <option value="EVT002">Food Bank Drive</option>
+                        <option value="EVT004">Reading Buddies</option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label for="status-filter">Filter by Status</label>
+
+                    <select id="status-filter" name="status">
+
+                        <option value="all">All Statuses</option>
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+
+                    </select>
+
+                </div>
+
+            </form>
+
+            <!-- Attendance Records -->
+
+            <div class="table-scroll">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Event ID</th>
+                            <th>Event Name</th>
+                            <th>Event Date</th>
+                            <th>Attendance Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>EVT001</td>
+
+                            <td>
+                                <span class="event-name">
+                                    Beach Cleanup
+                                </span>
+                            </td>
+
+                            <td>12 December 2026</td>
+
+                            <td>
+                                <span class="status status-present">
+                                    <i class="fa-solid fa-check"></i>
+                                    Present
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>EVT002</td>
+
+                            <td>
+                                <span class="event-name">
+                                    Food Bank Drive
+                                </span>
+                            </td>
+
+                            <td>14 December 2026</td>
+
+                            <td>
+                                <span class="status status-present">
+                                    <i class="fa-solid fa-check"></i>
+                                    Present
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        <tr>
+
+                            <td>EVT004</td>
+
+                            <td>
+                                <span class="event-name">
+                                    Reading Buddies
+                                </span>
+                            </td>
+
+                            <td>20 December 2026</td>
+
+                            <td>
+                                <span class="status status-absent">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    Absent
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="table-footer">
+                <span>Showing 3 attendance records</span>
+            </div>
+
+        </section>
+
+        <!-- Information Note -->
+
+        <div class="info-note">
+
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+
+            <p>
+                Attendance records are updated by the administrator.
+                Contact the administrator if you believe there is an error
+                in your attendance record.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

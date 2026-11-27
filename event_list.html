@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events | VolunteerHub Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="navbar/navbar.css">
+
+<style>
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.page-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.page-title {
+    font-size: 30px;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--deep);
+    font: inherit;
+    font-size: 14px;
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.data-table td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background: #FAFAF6;
+}
+
+.cell-title {
+    font-weight: 600;
+}
+
+.cell-sub {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-open {
+    background: var(--sage);
+    color: var(--forest);
+}
+
+.badge-closed {
+    background: #ECEDE6;
+    color: var(--muted);
+}
+
+.badge-full {
+    background: #FFF1D6;
+    color: #8A5A00;
+}
+
+.badge-cancelled {
+    background: #FCEEEC;
+    color: #B3261E;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.icon-btn:hover {
+    background: var(--cream);
+}
+
+.icon-btn.danger {
+    color: #B3261E;
+}
+
+.table-footer {
+    padding: 16px 18px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<input type="checkbox" id="nav-toggle" class="nav-toggle"
+       aria-label="Toggle navigation menu">
+
+<header class="mobile-bar">
+    <label for="nav-toggle" class="nav-burger">
+        <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <a href="admin_dashboard.html" class="logo">
+        <span class="logo-mark">
+            <i class="fa-regular fa-heart"></i>
+        </span>
+        <span class="logo-text">VolunteerHub</span>
+    </a>
+</header>
+
+<label for="nav-toggle" class="nav-overlay"></label>
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <a href="admin_dashboard.html" class="logo">
+            <span class="logo-mark">
+                <i class="fa-regular fa-heart"></i>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+        <label for="nav-toggle" class="sidebar-close">
+            <i class="fa-solid fa-xmark"></i>
+        </label>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-label">Main menu</p>
+
+        <ul class="nav-list">
+
+            <li>
+                <a href="admin_dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-table-columns nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="event_list.html" class="nav-link is-active"
+                   aria-current="page">
+                    <i class="fa-solid fa-calendar-days nav-icon"></i>
+                    <span>Events</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="registration_list.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                    <span>Registrations</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="volunteer_list.html" class="nav-link">
+                    <i class="fa-solid fa-users nav-icon"></i>
+                    <span>Volunteers</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="attendance_list.html" class="nav-link">
+                    <i class="fa-solid fa-user-check nav-icon"></i>
+                    <span>Attendance</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-card">
+            <span class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="profile-info">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Admin</span>
+            </span>
+        </div>
+
+        <a href="login.html" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="main-content" id="main-content">
+
+    <div class="page-header">
+
+        <div>
+            <p class="page-eyebrow">Event Management</p>
+            <h1 class="page-title">Events</h1>
+            <p class="page-subtitle">
+                Create, view and manage volunteer events.
+            </p>
+        </div>
+
+        <a href="add_event.html" class="btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Event
+        </a>
+
+    </div>
+
+    <form class="filter-bar" id="filter-form">
+
+        <input type="search" id="search"
+               placeholder="Search by event name or ID">
+
+        <select id="category">
+            <option value="">All Categories</option>
+            <option>Environment</option>
+            <option>Community</option>
+            <option>Health</option>
+            <option>Education</option>
+        </select>
+
+        <select id="status">
+            <option value="">All Statuses</option>
+            <option>Open</option>
+            <option>Full</option>
+            <option>Closed</option>
+            <option>Cancelled</option>
+        </select>
+
+    </form>
+
+    <section class="table-card">
+
+        <div class="table-scroll">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Category</th>
+                        <th>Date</th>
+                        <th>Capacity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="event-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer" id="table-count"></div>
+
+    </section>
+
+</main>
+
+</div>
+
+<script>
+const events = [
+    {
+        id: "EVT001",
+        name: "Beach Cleanup",
+        category: "Environment",
+        date: "12 Dec 2026",
+        location: "Pantai Morib, Selangor",
+        approved: 18,
+        capacity: 30,
+        status: "Closed"
+    },
+    {
+        id: "EVT002",
+        name: "Food Bank Drive",
+        category: "Community",
+        date: "14 Dec 2026",
+        location: "Dewan Seri Setia, Shah Alam",
+        approved: 10,
+        capacity: 20,
+        status: "Closed"
+    },
+    {
+        id: "EVT003",
+        name: "First Aid Workshop",
+        category: "Health",
+        date: "18 Dec 2026",
+        location: "Pusat Komuniti Seksyen 7",
+        approved: 25,
+        capacity: 25,
+        status: "Closed"
+    },
+    {
+        id: "EVT004",
+        name: "Reading Buddies",
+        category: "Education",
+        date: "20 Dec 2026",
+        location: "Perpustakaan Awam Shah Alam",
+        approved: 4,
+        capacity: 15,
+        status: "Closed"
+    },
+    {
+        id: "EVT005",
+        name: "Tree Planting Day",
+        category: "Environment",
+        date: "27 Dec 2026",
+        location: "Taman Botani Shah Alam",
+        approved: 12,
+        capacity: 40,
+        status: "Open"
+    },
+    {
+        id: "EVT006",
+        name: "Elderly Home Visit",
+        category: "Community",
+        date: "3 Jan 2027",
+        location: "Rumah Orang Tua Seri Kenangan",
+        approved: 8,
+        capacity: 10,
+        status: "Open"
+    }
+];
+
+function renderEvents() {
+
+    const search = document.getElementById("search").value.toLowerCase();
+    const category = document.getElementById("category").value;
+    const status = document.getElementById("status").value;
+
+    const filtered = events.filter(event =>
+        (event.name.toLowerCase().includes(search) ||
+         event.id.toLowerCase().includes(search) ||
+         event.location.toLowerCase().includes(search)) &&
+        (!category || event.category === category) &&
+        (!status || event.status === status)
+    );
+
+    document.getElementById("event-table").innerHTML =
+        filtered.length ? filtered.map(event => `
+            <tr>
+                <td>
+                    <span class="cell-title">${event.name}</span>
+                    <span class="cell-sub">${event.id}</span>
+                    <span class="cell-sub">${event.location}</span>
+                </td>
+                <td>${event.category}</td>
+                <td>${event.date}</td>
+                <td>${event.approved} / ${event.capacity}</td>
+                <td>
+                    <span class="badge badge-${event.status.toLowerCase()}">
+                        ${event.status}
+                    </span>
+                </td>
+                <td>
+                    <div class="actions">
+                        <a href="event_details.html?id=${event.id}"
+                           class="icon-btn" title="View Event">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+
+                        <a href="edit_event.html?id=${event.id}"
+                           class="icon-btn" title="Edit Event">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+
+                        <a href="delete_event.html?id=${event.id}"
+                           class="icon-btn danger" title="Delete Event">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        `).join("") :
+        '<tr><td colspan="6">No events found.</td></tr>';
+
+    document.getElementById("table-count").textContent =
+        "Showing " + filtered.length + " of " + events.length + " events";
+}
+
+document.getElementById("search").addEventListener("input", renderEvents);
+document.getElementById("category").addEventListener("change", renderEvents);
+document.getElementById("status").addEventListener("change", renderEvents);
+
+document.getElementById("filter-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    renderEvents();
+});
+
+renderEvents();
+</script>
+
+</body>
+</html>

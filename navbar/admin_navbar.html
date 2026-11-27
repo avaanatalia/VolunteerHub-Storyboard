@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Navigation | VolunteerHub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+
+<body>
+
+  <div class="app-layout">
+
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+        <i class="fa-solid fa-bars"></i>
+      </label>
+
+      <a href="../admin_dashboard.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+          </svg>
+        </span>
+
+        <span class="logo-text">VolunteerHub</span>
+      </a>
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- Admin Sidebar -->
+    <aside class="sidebar" aria-label="Admin sidebar">
+
+      <!-- Branding -->
+      <div class="sidebar-brand">
+
+        <a href="../admin_dashboard.html" class="logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+            </svg>
+          </span>
+
+          <span class="logo-text">VolunteerHub</span>
+        </a>
+
+        <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+          <i class="fa-solid fa-xmark"></i>
+        </label>
+
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="sidebar-nav" aria-label="Admin main navigation">
+
+        <p class="nav-label">Main menu</p>
+
+        <ul class="nav-list">
+
+          <li>
+            <a href="../admin_dashboard.html" class="nav-link is-active" aria-current="page">
+              <i class="fa-solid fa-table-columns nav-icon" aria-hidden="true"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="../event_list.html" class="nav-link">
+              <i class="fa-solid fa-calendar-days nav-icon" aria-hidden="true"></i>
+              <span>Events</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="../registration_list.html" class="nav-link">
+              <i class="fa-solid fa-clipboard-list nav-icon" aria-hidden="true"></i>
+              <span>Registrations</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="../volunteer_list.html" class="nav-link">
+              <i class="fa-solid fa-users nav-icon" aria-hidden="true"></i>
+              <span>Volunteers</span>
+            </a>
+          </li>
+
+          <li>
+            <a href="../attendance_list.html" class="nav-link">
+              <i class="fa-solid fa-user-check nav-icon" aria-hidden="true"></i>
+              <span>Attendance</span>
+            </a>
+          </li>
+
+        </ul>
+
+      </nav>
+
+      <!-- Admin Account and Logout -->
+      <div class="sidebar-profile">
+
+        <div class="profile-card" aria-label="Administrator account">
+
+          <span class="profile-avatar" aria-hidden="true">
+            <i class="fa-solid fa-user"></i>
+          </span>
+
+          <span class="profile-info">
+            <span class="profile-name">Admin User</span>
+            <span class="profile-role">Admin</span>
+          </span>
+
+        </div>
+
+        <a href="../login.html" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span>Logout</span>
+        </a>
+
+      </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+
+    </main>
+
+  </div>
+
+</body>
+</html>

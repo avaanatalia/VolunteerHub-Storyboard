@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile Required | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                </svg>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">VolunteerHub</span>
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html" class="nav-link">
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+                        <span>Browse Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>My Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html" class="nav-link">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Volunteer User</span>
+                    <span class="profile-role">Volunteer</span>
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="required-page">
+
+            <section class="card required-card"
+                     aria-labelledby="required-title">
+
+                <div class="required-icon" aria-hidden="true">
+                    <i class="fa-solid fa-user-pen"></i>
+                </div>
+
+                <h1 class="required-title" id="required-title">
+                    Complete Your Profile First
+                </h1>
+
+                <p class="required-desc">
+                    You need to complete your profile before registering
+                    for an event. This helps organisers contact you
+                    and keep you safe.
+                </p>
+
+                <!-- Missing Information -->
+
+                <div class="required-missing">
+
+                    <h2 class="required-subtitle">
+                        Missing Information
+                    </h2>
+
+                    <ul class="required-list">
+
+                        <li>
+                            <i class="fa-solid fa-house"></i>
+                            <span>Home address</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-shirt"></i>
+                            <span>Shirt size</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <span>Skills</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <span>Availability</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Emergency contact</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-file-signature"></i>
+                            <span>Consent</span>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Action Buttons -->
+
+                <div class="required-actions">
+
+                    <a href="edit_profile.html" class="btn btn-primary">
+                        <span>Complete Profile Now</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="browse_events.html" class="btn btn-secondary">
+                        Back to Events
+                    </a>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

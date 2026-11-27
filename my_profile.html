@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                </svg>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">VolunteerHub</span>
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html" class="nav-link">
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+                        <span>Browse Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>My Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html" class="nav-link">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile" aria-current="page">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Volunteer User</span>
+                    <span class="profile-role">Volunteer</span>
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="profile-page">
+
+            <header class="page-header">
+
+                <div>
+                    <p class="page-eyebrow">Volunteer Portal</p>
+                    <h1 class="page-title">My Profile</h1>
+                    <p class="page-subtitle">
+                        View your personal details and volunteer information.
+                    </p>
+                </div>
+
+                <a href="edit_profile.html" class="btn btn-primary">
+                    <i class="fa-solid fa-pen"></i>
+                    <span>Edit Profile</span>
+                </a>
+
+            </header>
+
+            <!-- Profile Status -->
+
+            <section class="card" aria-labelledby="status-title">
+
+                <div class="card-head">
+
+                    <h2 class="card-title" id="status-title">
+                        Profile Status
+                    </h2>
+
+                    <span class="badge badge-warning">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                        Profile Incomplete
+                    </span>
+
+                </div>
+
+                <p class="card-text">
+                    The following information is still missing from your profile:
+                </p>
+
+                <ul class="missing-list">
+                    <li>Profile photo</li>
+                    <li>Illness / allergy information</li>
+                    <li>Emergency contact 1 address</li>
+                </ul>
+
+                <a href="edit_profile.html" class="btn btn-secondary">
+                    Edit Profile
+                </a>
+
+            </section>
+
+            <!-- Account -->
+
+            <section class="card" aria-labelledby="account-title">
+
+                <h2 class="card-title" id="account-title">Account</h2>
+
+                <dl class="detail-grid">
+
+                    <div class="detail">
+                        <dt>Full Name (as per IC)</dt>
+                        <dd>Aina binti Ahmad</dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>IC Number</dt>
+                        <dd>010512-10-1234</dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Email</dt>
+                        <dd>aina.ahmad@example.com</dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Phone Number</dt>
+                        <dd>012-345 6789</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- Personal Information -->
+
+            <section class="card" aria-labelledby="personal-title">
+
+                <h2 class="card-title" id="personal-title">
+                    Personal Information
+                </h2>
+
+                <div class="personal-layout">
+
+                    <div class="photo-block">
+
+                        <div class="photo-placeholder" aria-hidden="true">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+
+                        <p class="photo-caption">Profile Photo</p>
+                        <p class="not-provided">Not provided</p>
+
+                    </div>
+
+                    <dl class="detail-grid">
+
+                        <div class="detail">
+                            <dt>Gender</dt>
+                            <dd>Female</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Date of Birth</dt>
+                            <dd>12 May 2001</dd>
+                        </div>
+
+                        <div class="detail detail-wide">
+                            <dt>Home Address</dt>
+                            <dd>
+                                No. 12, Jalan Melati 3, Taman Melati,
+                                40150 Shah Alam, Selangor
+                            </dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Shirt Size</dt>
+                            <dd>M</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Place of Birth</dt>
+                            <dd>Kota Bharu, Kelantan</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Religion</dt>
+                            <dd>Islam</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Race</dt>
+                            <dd>Malay</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Blood Type</dt>
+                            <dd>B+</dd>
+                        </div>
+
+                        <div class="detail">
+                            <dt>Illness / Allergy</dt>
+                            <dd class="not-provided">Not provided</dd>
+                        </div>
+
+                    </dl>
+
+                </div>
+
+            </section>
+
+            <!-- Skills and Availability -->
+
+            <section class="card" aria-labelledby="skills-title">
+
+                <h2 class="card-title" id="skills-title">
+                    Skills &amp; Availability
+                </h2>
+
+                <div class="skill-view-groups">
+
+                    <div class="skill-view-group">
+
+                        <h3 class="skill-group-title">
+                            <i class="fa-solid fa-kit-medical"></i>
+                            Medical &amp; Safety
+                        </h3>
+
+                        <div class="chip-list">
+                            <span class="chip">First aid</span>
+                        </div>
+
+                    </div>
+
+                    <div class="skill-view-group">
+
+                        <h3 class="skill-group-title">
+                            <i class="fa-solid fa-truck"></i>
+                            Logistics
+                        </h3>
+
+                        <div class="chip-list">
+                            <span class="chip">Event crew</span>
+                        </div>
+
+                    </div>
+
+                    <div class="skill-view-group">
+
+                        <h3 class="skill-group-title">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            Technical
+                        </h3>
+
+                        <div class="chip-list">
+                            <span class="chip">Photography</span>
+                        </div>
+
+                    </div>
+
+                    <div class="skill-view-group">
+
+                        <h3 class="skill-group-title">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                            Support
+                        </h3>
+
+                        <p class="not-provided">None selected</p>
+
+                    </div>
+
+                </div>
+
+                <dl class="detail-grid">
+
+                    <div class="detail">
+                        <dt>Other Skills</dt>
+                        <dd>Public speaking</dd>
+                    </div>
+
+                    <div class="detail">
+                        <dt>Availability</dt>
+                        <dd>Weekends</dd>
+                    </div>
+
+                </dl>
+
+            </section>
+
+            <!-- Volunteer Experience -->
+
+            <section class="card" aria-labelledby="experience-title">
+
+                <h2 class="card-title" id="experience-title">
+                    Volunteer Experience
+                </h2>
+
+                <ul class="experience-list">
+
+                    <li class="experience-item">
+                        <span class="experience-no">1</span>
+                        <span>
+                            Sukarelawan Sukan SUKIPT 2023 - Urusetia
+                        </span>
+                    </li>
+
+                    <li class="experience-item">
+                        <span class="experience-no">2</span>
+                        <span>
+                            Sukarelawan Hari Kebangsaan 2024 - Pasukan Logistik
+                        </span>
+                    </li>
+
+                </ul>
+
+            </section>
+
+            <!-- Emergency Contact -->
+
+            <section class="card" aria-labelledby="emergency-title">
+
+                <h2 class="card-title" id="emergency-title">
+                    Emergency Contact
+                </h2>
+
+                <div class="contact-grid">
+
+                    <div class="contact-box">
+
+                        <h3 class="contact-title">Contact 1</h3>
+
+                        <dl class="detail-stack">
+
+                            <div class="detail">
+                                <dt>Name</dt>
+                                <dd>Ahmad bin Ismail</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Phone</dt>
+                                <dd>013-456 7890</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Occupation</dt>
+                                <dd>Teacher</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Address</dt>
+                                <dd class="not-provided">Not provided</dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                    <div class="contact-box">
+
+                        <h3 class="contact-title">
+                            Contact 2
+                            <span class="optional-tag">Optional</span>
+                        </h3>
+
+                        <dl class="detail-stack">
+
+                            <div class="detail">
+                                <dt>Name</dt>
+                                <dd>Siti binti Hassan</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Phone</dt>
+                                <dd>014-567 8901</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Occupation</dt>
+                                <dd class="not-provided">Not provided</dd>
+                            </div>
+
+                            <div class="detail">
+                                <dt>Address</dt>
+                                <dd class="not-provided">Not provided</dd>
+                            </div>
+
+                        </dl>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Consent -->
+
+            <section class="card" aria-labelledby="consent-title">
+
+                <h2 class="card-title" id="consent-title">Consent</h2>
+
+                <div class="consent-row">
+
+                    <span class="badge badge-success">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Agreed
+                    </span>
+
+                    <span>
+                        I confirm that all information given is true and accurate.
+                        I agree to follow all rules and terms set by the organiser
+                        as a volunteer.
+                    </span>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Events | VolunteerHub</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/volunteer.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle"
+           aria-label="Toggle navigation menu">
+
+    <header class="mobile-bar">
+
+        <label for="nav-toggle" class="nav-burger" aria-hidden="true">
+            <i class="fa-solid fa-bars"></i>
+        </label>
+
+        <a href="volunteer_dashboard.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20"
+                     fill="none" stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                </svg>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+    </header>
+
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+
+    <!-- Volunteer Sidebar -->
+
+    <aside class="sidebar" aria-label="Volunteer sidebar">
+
+        <div class="sidebar-brand">
+
+            <a href="volunteer_dashboard.html" class="logo">
+                <span class="logo-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20"
+                         fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>
+                    </svg>
+                </span>
+                <span class="logo-text">VolunteerHub</span>
+            </a>
+
+            <label for="nav-toggle" class="sidebar-close" aria-hidden="true">
+                <i class="fa-solid fa-xmark"></i>
+            </label>
+
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Volunteer main navigation">
+
+            <p class="nav-label">Main menu</p>
+
+            <ul class="nav-list">
+
+                <li>
+                    <a href="volunteer_dashboard.html" class="nav-link">
+                        <i class="fa-solid fa-table-columns nav-icon"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="browse_events.html"
+                       class="nav-link is-active" aria-current="page">
+                        <i class="fa-solid fa-magnifying-glass nav-icon"></i>
+                        <span>Browse Events</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_registrations.html" class="nav-link">
+                        <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                        <span>My Registrations</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="my_attendance.html" class="nav-link">
+                        <i class="fa-solid fa-user-check nav-icon"></i>
+                        <span>My Attendance</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+        <div class="sidebar-profile">
+
+            <a href="my_profile.html" class="profile-card"
+               aria-label="My profile">
+
+                <span class="profile-avatar" aria-hidden="true">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+
+                <span class="profile-info">
+                    <span class="profile-name">Aina binti Ahmad</span>
+                    <span class="profile-role">Volunteer</span>
+                </span>
+
+            </a>
+
+            <a href="login.html" class="logout-link">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <div class="events-page">
+
+            <header class="page-header">
+
+                <div>
+                    <p class="page-eyebrow">Volunteer Portal</p>
+                    <h1 class="page-title">Browse Events</h1>
+                    <p class="page-subtitle">
+                        Find an event and join as a volunteer.
+                    </p>
+                </div>
+
+            </header>
+
+            <!-- Profile Incomplete Notice -->
+
+            <div class="alert-banner" role="alert">
+
+                <span class="alert-icon" aria-hidden="true">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </span>
+
+                <p class="alert-text">
+                    Your profile is incomplete. Complete it to register for events.
+                </p>
+
+                <a href="edit_profile.html" class="btn btn-primary alert-btn">
+                    <span>Complete Profile</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- Search and Filter -->
+
+            <section class="card" aria-label="Search and filter events">
+
+                <form action="browse_events.html" method="get"
+                      class="filter-form">
+
+                    <div class="form-group">
+
+                        <label for="search">Search</label>
+
+                        <input type="text" id="search" name="search"
+                               placeholder="Search by event title or location">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="category">Category</label>
+
+                        <select id="category" name="category">
+                            <option value="">All Categories</option>
+                            <option value="Environment">Environment</option>
+                            <option value="Education">Education</option>
+                            <option value="Health">Health</option>
+                            <option value="Community">Community</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="date_filter">Date</label>
+
+                        <select id="date_filter" name="date_filter">
+                            <option value="">All Dates</option>
+                            <option value="this_week">This Week</option>
+                            <option value="this_month">This Month</option>
+                        </select>
+
+                    </div>
+
+                    <div class="filter-actions">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Search</span>
+                        </button>
+
+                        <a href="browse_events.html" class="reset-link">
+                            Reset
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Event Listing -->
+
+            <section class="event-grid" aria-label="Event listing">
+
+                <!-- Event 1 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-environment">Environment</span>
+                        <span class="badge badge-closed">Closed</span>
+                    </div>
+
+                    <h2 class="event-title">Beach Cleanup</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>12 Dec 2026</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>8:00 AM - 12:00 PM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Pantai Morib, Selangor</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            18 / 30 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill" style="width: 60%;"></span>
+                        </div>
+
+                    </div>
+
+                    <a href="my_registrations.html" class="btn btn-secondary">
+                        View Registration
+                    </a>
+
+                </article>
+
+                <!-- Event 2 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-community">Community</span>
+                        <span class="badge badge-closed">Closed</span>
+                    </div>
+
+                    <h2 class="event-title">Food Bank Drive</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>14 Dec 2026</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>9:00 AM - 1:00 PM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Dewan Seri Setia, Shah Alam</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            10 / 20 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill" style="width: 50%;"></span>
+                        </div>
+
+                    </div>
+
+                    <a href="my_registrations.html" class="btn btn-secondary">
+                        View Registration
+                    </a>
+
+                </article>
+
+                <!-- Event 3 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-health">Health</span>
+                        <span class="badge badge-closed">Closed</span>
+                    </div>
+
+                    <h2 class="event-title">First Aid Workshop</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>18 Dec 2026</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>2:00 PM - 5:00 PM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Pusat Komuniti Seksyen 7</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            25 / 25 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill slots-fill-full"
+                                  style="width: 100%;"></span>
+                        </div>
+
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" disabled>
+                        Registration Closed
+                    </button>
+
+                </article>
+
+                <!-- Event 4 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-education">Education</span>
+                        <span class="badge badge-closed">Closed</span>
+                    </div>
+
+                    <h2 class="event-title">Reading Buddies</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>20 Dec 2026</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>10:00 AM - 12:00 PM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Perpustakaan Awam Shah Alam</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            4 / 15 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill" style="width: 27%;"></span>
+                        </div>
+
+                    </div>
+
+                    <a href="my_registrations.html" class="btn btn-secondary">
+                        View Registration
+                    </a>
+
+                </article>
+
+                <!-- Event 5 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-environment">Environment</span>
+                        <span class="badge badge-success">Open</span>
+                    </div>
+
+                    <h2 class="event-title">Tree Planting Day</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>27 Dec 2026</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>7:30 AM - 11:30 AM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Taman Botani Shah Alam</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            12 / 40 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill" style="width: 30%;"></span>
+                        </div>
+
+                    </div>
+
+                    <a href="register_for_event.html?id=EVT005" class="btn btn-primary">
+                        Register Now
+                    </a>
+
+                </article>
+
+                <!-- Event 6 -->
+
+                <article class="card event-card">
+
+                    <div class="event-top">
+                        <span class="tag tag-community">Community</span>
+                        <span class="badge badge-success">Open</span>
+                    </div>
+
+                    <h2 class="event-title">Elderly Home Visit</h2>
+
+                    <ul class="event-meta">
+
+                        <li>
+                            <i class="fa-solid fa-calendar-days"></i>
+                            <span>3 Jan 2027</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <span>3:00 PM - 6:00 PM</span>
+                        </li>
+
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Rumah Orang Tua Seri Kenangan</span>
+                        </li>
+
+                    </ul>
+
+                    <div class="slots">
+
+                        <p class="slots-text">
+                            <i class="fa-solid fa-users"></i>
+                            8 / 10 slots filled
+                        </p>
+
+                        <div class="slots-bar">
+                            <span class="slots-fill" style="width: 80%;"></span>
+                        </div>
+
+                    </div>
+
+                    <a href="register_for_event.html?id=EVT006" class="btn btn-primary">
+                        Register Now
+                    </a>
+
+                </article>
+
+            </section>
+
+            <!-- Pagination -->
+
+            <nav class="pagination" aria-label="Event pages">
+
+                <ul class="pagination-list">
+
+                    <li>
+                        <span class="page-btn is-disabled">
+                            <i class="fa-solid fa-chevron-left"></i>
+                            Previous
+                        </span>
+                    </li>
+
+                    <li>
+                        <a href="browse_events.html" class="page-btn is-current"
+                           aria-current="page">1</a>
+                    </li>
+
+                    <li>
+                        <a href="browse_events.html" class="page-btn">2</a>
+                    </li>
+
+                    <li>
+                        <a href="browse_events.html" class="page-btn">3</a>
+                    </li>
+
+                    <li>
+                        <a href="browse_events.html" class="page-btn">
+                            Next
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

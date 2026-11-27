@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Volunteer | VolunteerHub Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+/* ==========================================================================
+   VolunteerHub – Shared Sidebar Navigation
+   Used by: admin-navbar.html and volunteer-navbar.html
+   ========================================================================== */
+
+:root {
+  --forest: #204C3B;
+  --deep: #193A2E;
+  --cream: #F5F5EF;
+  --sage: #DDE9C9;
+  --white: #FFFFFF;
+  --muted: #777A73;
+  --border: #E3E4DC;
+
+  --font-sans: "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --sidebar-width: 270px;
+}
+
+/* ---------- Base (scoped so it will not break page-specific styles) ---------- */
+
+body {
+  margin: 0;
+}
+
+.app-layout,
+.app-layout *,
+.app-layout *::before,
+.app-layout *::after {
+  box-sizing: border-box;
+}
+
+.app-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  color: var(--deep);
+  background: var(--cream);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-layout a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-layout ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-layout p {
+  margin: 0;
+}
+
+/* ---------- Main content area (members place their page content here) ---------- */
+
+.main-content {
+  min-width: 0;
+  padding: 36px 40px;
+}
+
+/* ---------- Skip link ---------- */
+
+.skip-link {
+  position: absolute;
+  top: -60px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--forest);
+  color: var(--white) !important;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 28px 20px 20px;
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+}
+
+/* Brand */
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 28px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: var(--forest);
+  color: var(--white);
+}
+
+.logo-text {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+}
+
+/* Navigation */
+
+.sidebar-nav {
+  flex: 1;
+}
+
+.nav-label {
+  padding: 0 16px;
+  margin-bottom: 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+  width: 20px;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.nav-link:hover {
+  background: var(--cream);
+  color: var(--deep);
+}
+
+.nav-link.is-active,
+.nav-link[aria-current="page"] {
+  background: var(--forest);
+  color: var(--white);
+  font-weight: 600;
+}
+
+.nav-link.is-active:hover,
+.nav-link[aria-current="page"]:hover {
+  background: var(--deep);
+  color: var(--white);
+}
+
+/* Profile + logout */
+
+.sidebar-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: var(--cream);
+  transition: border-color 0.2s ease;
+}
+
+.profile-card:hover {
+  border-color: #D5D8C9;
+}
+
+.profile-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--forest);
+  font-size: 1rem;
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-name {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--deep);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-role {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.logout-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--forest);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.logout-link:hover {
+  background: var(--cream);
+  border-color: #CFD1C6;
+}
+
+/* Focus styles */
+
+.nav-link:focus-visible,
+.logo:focus-visible,
+.profile-card:focus-visible,
+.logout-link:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* ---------- Mobile-only elements (hidden on desktop) ---------- */
+
+.nav-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.mobile-bar,
+.nav-overlay,
+.sidebar-close {
+  display: none;
+}
+
+.nav-burger,
+.sidebar-close {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--deep);
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-burger:hover,
+.sidebar-close:hover {
+  background: var(--cream);
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+/* Small laptops / large tablets */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .sidebar {
+    padding: 24px 16px 16px;
+  }
+
+  .main-content {
+    padding: 28px 28px;
+  }
+}
+
+/* Tablets and phones: sidebar becomes an off-canvas drawer (CSS only) */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-content: start;
+  }
+
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 20px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-burger {
+    display: grid;
+  }
+
+  .sidebar-close {
+    display: grid;
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: block;
+    background: rgba(25, 58, 46, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 280px;
+    max-width: 85vw;
+    height: 100%;
+    padding: 24px 18px 18px;
+    border-right: 1px solid var(--border);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
+  }
+
+  .nav-toggle:checked ~ .nav-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-toggle:checked ~ .sidebar {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform 0.3s ease, visibility 0s linear 0s;
+  }
+
+  .nav-toggle:focus-visible ~ .mobile-bar .nav-burger {
+    outline: 3px solid var(--sage);
+    outline-offset: 2px;
+  }
+
+  .main-content {
+    padding: 24px 20px 40px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 400px) {
+  .mobile-bar {
+    padding: 10px 16px;
+  }
+
+  .main-content {
+    padding: 20px 16px 32px;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-layout *,
+  .app-layout *::before,
+  .app-layout *::after {
+    transition: none !important;
+  }
+}
+/* ==========================================================================
+   VolunteerHub – Member 2 pages (self-contained; load AFTER style.css)
+   Uses the same colour tokens as navbar.css. Everything is scoped to .vol-page
+   so it cannot break other members' pages.
+   ========================================================================== */
+body { background: var(--cream); font-family: var(--font-sans); }
+.vol-page { display: flex; flex-direction: column; gap: 24px; color: var(--deep); }
+.vol-page *, .vol-page *::before, .vol-page *::after { box-sizing: border-box; }
+.vol-page h1, .vol-page h2, .vol-page h3, .vol-page p, .vol-page ul, .vol-page dl, .vol-page dd { margin: 0; padding: 0; }
+.vol-page ul { list-style: none; }
+.vol-page a { color: inherit; text-decoration: none; }
+
+/* Header */
+.vol-page .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.vol-page .page-eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.vol-page .page-title { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+.vol-page .page-subtitle { margin-top: 6px; color: var(--muted); }
+
+/* Card */
+.vol-page .card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 24px; box-shadow: 0 6px 20px rgba(25, 58, 46, 0.04); }
+.vol-page .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.vol-page .card-title { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+.vol-page .card-head + *, .vol-page .card-title + * { margin-top: 16px; }
+.vol-page .card-text { color: var(--muted); }
+
+/* Buttons */
+.vol-page .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 20px; font-family: inherit; font-size: 0.92rem; font-weight: 600; line-height: 1.2; border-radius: 14px; border: 1px solid transparent; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+.vol-page .btn-primary { background: var(--forest); color: var(--white); }
+.vol-page .btn-primary:hover { background: var(--deep); }
+.vol-page .btn-secondary { background: var(--white); color: var(--forest); border-color: var(--border); }
+.vol-page .btn-secondary:hover { background: var(--cream); border-color: #CFD1C6; }
+.vol-page .btn-danger { background: #B3392F; color: var(--white); border-color: #B3392F; }
+.vol-page .btn-danger:hover { background: #8F2D25; }
+.vol-page .btn-sm { padding: 7px 14px; font-size: 0.82rem; border-radius: 10px; }
+.vol-page .btn:focus-visible, .vol-page .page-btn:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+
+/* Badges & tags */
+.vol-page .badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; font-size: 0.78rem; font-weight: 600; }
+.vol-page .badge-success { background: var(--sage); color: var(--forest); }
+.vol-page .badge-warning { background: #FFF1CC; color: #8A6500; }
+.vol-page .badge-danger { background: #FBE9E7; color: #B3392F; }
+.vol-page .badge-muted { background: #ECEDE6; color: var(--muted); }
+.vol-page .tag { display: inline-block; padding: 5px 12px; border-radius: 8px; font-size: 0.74rem; font-weight: 600; background: var(--cream); color: var(--forest); }
+.vol-page .optional-tag { font-size: 0.72rem; font-weight: 500; color: var(--muted); margin-left: 6px; }
+
+/* Details */
+.vol-page .detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
+.vol-page .detail dt { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.vol-page .detail dd { font-size: 0.96rem; font-weight: 500; }
+.vol-page .detail-wide { grid-column: 1 / -1; }
+.vol-page .chip-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.vol-page .chip { padding: 6px 14px; border-radius: 99px; background: var(--cream); border: 1px solid var(--border); font-size: 0.84rem; font-weight: 500; }
+
+/* Event summary (register page) */
+.vol-page .event-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.vol-page .event-title { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 14px; }
+.vol-page .event-meta { display: flex; flex-direction: column; gap: 10px; color: var(--muted); font-size: 0.94rem; }
+.vol-page .event-meta li { display: flex; align-items: center; gap: 12px; }
+.vol-page .event-meta i { width: 18px; text-align: center; color: var(--forest); }
+
+/* Tables */
+.vol-page .table-wrap { overflow-x: auto; }
+.vol-page .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.vol-page .data-table th { padding: 12px 14px; text-align: left; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); white-space: nowrap; }
+.vol-page .data-table td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.vol-page .data-table tr:last-child td { border-bottom: none; }
+.vol-page .data-table tbody tr:hover { background: #FAFAF6; }
+.vol-page .row-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Forms */
+.vol-page .vol-form { display: flex; flex-direction: column; gap: 22px; }
+.vol-page .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.vol-page .form-wide { grid-column: 1 / -1; }
+.vol-page .form-group { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.vol-page .form-group label { font-size: 0.82rem; font-weight: 600; }
+.vol-page .form-group input, .vol-page .form-group select, .vol-page .form-group textarea { width: 100%; padding: 13px 16px; font-family: inherit; font-size: 0.95rem; color: var(--deep); background: var(--white); border: 1px solid var(--border); border-radius: 14px; outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.vol-page .form-group textarea { resize: vertical; }
+.vol-page .form-group input:focus, .vol-page .form-group select:focus, .vol-page .form-group textarea:focus { border-color: var(--forest); box-shadow: 0 0 0 4px rgba(221, 233, 201, 0.7); }
+.vol-page .form-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
+.vol-page .checkbox { display: flex; align-items: center; gap: 12px; }
+.vol-page .checkbox input { width: 18px; height: 18px; accent-color: var(--forest); }
+.vol-page .checkbox label { font-size: 0.9rem; color: var(--muted); }
+
+/* Filter form */
+.vol-page .filter-form { display: grid; grid-template-columns: 2fr 1fr auto; gap: 16px; align-items: end; }
+.vol-page .filter-actions { display: flex; align-items: center; gap: 14px; }
+.vol-page .reset-link { font-size: 0.88rem; font-weight: 600; color: var(--muted); }
+.vol-page .reset-link:hover { color: var(--forest); text-decoration: underline; }
+
+/* Pagination */
+.vol-page .pagination-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.vol-page .page-btn { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--white); font-size: 0.88rem; font-weight: 500; }
+.vol-page a.page-btn:hover { background: var(--cream); }
+.vol-page .page-btn.is-current { background: var(--forest); border-color: var(--forest); color: var(--white); }
+.vol-page .page-btn.is-disabled { opacity: 0.5; }
+
+/* Delete confirm */
+.vol-page .confirm-card { width: 100%; max-width: 640px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.vol-page .confirm-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #FBE9E7; color: #B3392F; font-size: 1.6rem; }
+.vol-page .confirm-details { width: 100%; text-align: left; margin-top: 0; }
+
+/* Responsive */
+@media (max-width: 800px) {
+  .vol-page .filter-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .vol-page .form-grid, .vol-page .detail-grid { grid-template-columns: 1fr; }
+  .vol-page .data-table thead { display: none; }
+  .vol-page .data-table, .vol-page .data-table tbody, .vol-page .data-table tr, .vol-page .data-table td { display: block; width: 100%; }
+  .vol-page .data-table tr { padding: 12px 0; border-bottom: 1px solid var(--border); }
+  .vol-page .data-table td { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border: none; text-align: right; }
+  .vol-page .data-table td::before { content: attr(data-label); font-weight: 600; color: var(--muted); text-align: left; }
+}
+
+.vol-page .data-table td[data-label="Phone"], .vol-page .data-table td[data-label="Joined"], .vol-page .data-table td[data-label="Date"] { white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Toggle navigation menu">
+    <header class="mobile-bar">
+      <label for="nav-toggle" class="nav-burger" aria-hidden="true"><i class="fa-solid fa-bars"></i></label>
+      <a href="admin_dashboard.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="logo-text">VolunteerHub</span></a>
+    </header>
+    <label for="nav-toggle" class="nav-overlay" aria-hidden="true"></label>
+    <aside class="sidebar" aria-label="Admin sidebar">
+      <div class="sidebar-brand">
+        <a href="admin_dashboard.html" class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span><span class="logo-text">VolunteerHub</span></a>
+        <label for="nav-toggle" class="sidebar-close" aria-hidden="true"><i class="fa-solid fa-xmark"></i></label>
+      </div>
+      <nav class="sidebar-nav" aria-label="Admin main navigation">
+        <p class="nav-label">Main menu</p>
+        <ul class="nav-list">
+          <li><a href="admin_dashboard.html" class="nav-link"><i class="fa-solid fa-table-columns nav-icon" aria-hidden="true"></i><span>Dashboard</span></a></li>
+          <li><a href="event_list.html" class="nav-link"><i class="fa-solid fa-calendar-days nav-icon" aria-hidden="true"></i><span>Events</span></a></li>
+          <li><a href="registration_list.html" class="nav-link"><i class="fa-solid fa-clipboard-list nav-icon" aria-hidden="true"></i><span>Registrations</span></a></li>
+          <li><a href="volunteer_list.html" class="nav-link is-active" aria-current="page"><i class="fa-solid fa-users nav-icon" aria-hidden="true"></i><span>Volunteers</span></a></li>
+          <li><a href="attendance_list.html" class="nav-link"><i class="fa-solid fa-user-check nav-icon" aria-hidden="true"></i><span>Attendance</span></a></li>
+        </ul>
+      </nav>
+      <div class="sidebar-profile">
+		<div class="profile-card" aria-label="Administrator account">
+			<span class="profile-avatar" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
+			<span class="profile-info"><span class="profile-name">Admin User</span><span class="profile-role">Admin</span></span>
+		</div>
+        <a href="login.html" class="logout-link"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span>Logout</span></a>
+      </div>
+    </aside>
+    <main class="main-content" id="main-content">
+      <div class="vol-page">
+        <header class="page-header">
+          <div>
+            <p class="page-eyebrow">Admin Portal</p>
+            <h1 class="page-title">Add Volunteer</h1>
+            <p class="page-subtitle">Create a new volunteer account.</p>
+          </div>
+          <a href="volunteer_list.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span>Back to List</span></a>
+        </header>
+
+        <section class="card">
+          <form action="volunteer_list.html" method="post" class="vol-form">
+            <div class="form-grid">
+            <div class="form-group form-wide">
+              <label for="fullname">Full Name (as per IC)</label>
+              <input type="text" id="fullname" name="fullname" placeholder="As per IC" value="" required>
+            </div>
+            <div class="form-group">
+              <label for="ic">IC Number</label>
+              <input type="text" id="ic" name="ic" placeholder="e.g. 010512-10-1234" value="" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" value="" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. 012-345 6789" value="" required>
+            </div>
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required><option value="Female">Female</option><option value="Male">Male</option></select>
+            </div>
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" placeholder="" value="" required>
+            </div>
+            <div class="form-group">
+              <label for="password">Temporary Password</label>
+              <input type="password" id="password" name="password" placeholder="Min. 8 characters" value="" required>
+            </div>
+            </div>
+            <div class="form-actions">
+              <a href="volunteer_list.html" class="btn btn-secondary">Cancel</a>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span>Save Volunteer</span></button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

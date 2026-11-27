@@ -1,0 +1,480 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volunteers | VolunteerHub Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="navbar/navbar.css">
+
+<style>
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.page-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.page-title {
+    font-size: 30px;
+    margin: 0;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-bar input,
+.filter-bar select {
+    height: 46px;
+    padding: 0 16px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--deep);
+    font: inherit;
+    font-size: 14px;
+}
+
+.filter-bar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    background: var(--forest);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.table-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+.data-table th {
+    text-align: left;
+    padding: 14px 18px;
+    background: var(--cream);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.data-table td {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.data-table tbody tr:hover {
+    background: #FAFAF6;
+}
+
+.volunteer-person {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.volunteer-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    background: var(--sage);
+    color: var(--forest);
+    border-radius: 50%;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.cell-title {
+    font-weight: 600;
+}
+
+.cell-sub {
+    display: block;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.badge-complete {
+    background: var(--sage);
+    color: var(--forest);
+}
+
+.badge-incomplete {
+    background: #FFF1D6;
+    color: #8A5A00;
+}
+
+.actions {
+    display: flex;
+    gap: 7px;
+}
+
+.icon-btn {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.icon-btn:hover {
+    background: var(--cream);
+}
+
+.icon-btn.danger {
+    color: #B3261E;
+}
+
+.table-footer {
+    padding: 16px 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<input type="checkbox" id="nav-toggle" class="nav-toggle"
+       aria-label="Toggle navigation menu">
+
+<header class="mobile-bar">
+    <label for="nav-toggle" class="nav-burger">
+        <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <a href="admin_dashboard.html" class="logo">
+        <span class="logo-mark">
+            <i class="fa-regular fa-heart"></i>
+        </span>
+        <span class="logo-text">VolunteerHub</span>
+    </a>
+</header>
+
+<label for="nav-toggle" class="nav-overlay"></label>
+
+<aside class="sidebar">
+
+    <div class="sidebar-brand">
+        <a href="admin_dashboard.html" class="logo">
+            <span class="logo-mark">
+                <i class="fa-regular fa-heart"></i>
+            </span>
+            <span class="logo-text">VolunteerHub</span>
+        </a>
+
+        <label for="nav-toggle" class="sidebar-close">
+            <i class="fa-solid fa-xmark"></i>
+        </label>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <p class="nav-label">Main menu</p>
+
+        <ul class="nav-list">
+
+            <li>
+                <a href="admin_dashboard.html" class="nav-link">
+                    <i class="fa-solid fa-table-columns nav-icon"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="event_list.html" class="nav-link">
+                    <i class="fa-solid fa-calendar-days nav-icon"></i>
+                    <span>Events</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="registration_list.html" class="nav-link">
+                    <i class="fa-solid fa-clipboard-list nav-icon"></i>
+                    <span>Registrations</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="volunteer_list.html"
+                   class="nav-link is-active" aria-current="page">
+                    <i class="fa-solid fa-users nav-icon"></i>
+                    <span>Volunteers</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="attendance_list.html" class="nav-link">
+                    <i class="fa-solid fa-user-check nav-icon"></i>
+                    <span>Attendance</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <div class="sidebar-profile">
+
+        <div class="profile-card">
+            <span class="profile-avatar">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="profile-info">
+                <span class="profile-name">Admin User</span>
+                <span class="profile-role">Admin</span>
+            </span>
+        </div>
+
+        <a href="login.html" class="logout-link">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </a>
+
+    </div>
+
+</aside>
+
+<main class="main-content" id="main-content">
+
+    <div class="page-header">
+
+        <div>
+
+            <p class="page-eyebrow">Volunteer Management</p>
+
+            <h1 class="page-title">Volunteers</h1>
+
+            <p class="page-subtitle">
+                View and manage registered volunteer information.
+            </p>
+
+        </div>
+
+        <a href="add_volunteer.html" class="btn">
+            <i class="fa-solid fa-plus"></i>
+            Add Volunteer
+        </a>
+
+    </div>
+
+    <form class="filter-bar" id="filter-form">
+
+        <input type="search" id="search"
+               placeholder="Search by name, email or volunteer ID">
+
+        <select id="profile-filter">
+            <option value="">All Profile Statuses</option>
+            <option>Complete</option>
+            <option>Incomplete</option>
+        </select>
+
+    </form>
+
+    <section class="table-card">
+
+        <div class="table-scroll">
+
+            <table class="data-table">
+
+                <thead>
+                    <tr>
+                        <th>Volunteer</th>
+                        <th>Email</th>
+                        <th>Profile Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="volunteer-table"></tbody>
+
+            </table>
+
+        </div>
+
+        <div class="table-footer" id="table-count"></div>
+
+    </section>
+
+</main>
+
+</div>
+
+<script>
+const volunteers = [
+    {
+        id: "VOL001",
+        name: "Aina binti Ahmad",
+        initials: "AA",
+        email: "aina.ahmad@example.com",
+        profile: "Incomplete"
+    },
+    {
+        id: "VOL002",
+        name: "Daniel Lim",
+        initials: "DL",
+        email: "daniel.lim@example.com",
+        profile: "Complete"
+    },
+    {
+        id: "VOL003",
+        name: "Farah Nadia",
+        initials: "FN",
+        email: "farah.nadia@example.com",
+        profile: "Complete"
+    }
+];
+
+function renderVolunteers() {
+
+    const search = document.getElementById("search").value.toLowerCase();
+    const profile = document.getElementById("profile-filter").value;
+
+    const filtered = volunteers.filter(volunteer =>
+        (volunteer.name.toLowerCase().includes(search) ||
+         volunteer.id.toLowerCase().includes(search) ||
+         volunteer.email.toLowerCase().includes(search)) &&
+        (!profile || volunteer.profile === profile)
+    );
+
+    document.getElementById("volunteer-table").innerHTML =
+        filtered.length ? filtered.map(volunteer => `
+            <tr>
+
+                <td>
+                    <div class="volunteer-person">
+
+                        <span class="volunteer-avatar">
+                            ${volunteer.initials}
+                        </span>
+
+                        <div>
+                            <span class="cell-title">${volunteer.name}</span>
+                            <span class="cell-sub">${volunteer.id}</span>
+                        </div>
+
+                    </div>
+                </td>
+
+                <td>${volunteer.email}</td>
+
+                <td>
+                    <span class="badge badge-${volunteer.profile.toLowerCase()}">
+                        ${volunteer.profile}
+                    </span>
+                </td>
+
+                <td>
+                    <div class="actions">
+
+                        <a href="volunteer_details.html?id=${volunteer.id}"
+                           class="icon-btn" title="View Volunteer">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
+
+                        <a href="edit_volunteer.html?id=${volunteer.id}"
+                           class="icon-btn" title="Edit Volunteer">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+
+                        <a href="delete_volunteer.html?id=${volunteer.id}"
+                           class="icon-btn danger" title="Delete Volunteer">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+
+                    </div>
+                </td>
+
+            </tr>
+        `).join("") :
+        '<tr><td colspan="4">No volunteers found.</td></tr>';
+
+    document.getElementById("table-count").textContent =
+        "Showing " + filtered.length + " of " +
+        volunteers.length + " volunteers";
+}
+
+document.getElementById("search").addEventListener("input", renderVolunteers);
+document.getElementById("profile-filter").addEventListener("change", renderVolunteers);
+
+document.getElementById("filter-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    renderVolunteers();
+});
+
+renderVolunteers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Event | VolunteerHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="event_list.html">Events</a>
+
+            <span>/</span>
+
+            <a href="event_details.html" id="details-link">
+                Event Details
+            </a>
+
+            <span>/</span>
+
+            <span>Edit</span>
+
+        </nav>
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="page-eyebrow" id="event-id"></p>
+
+                <h1 class="page-title">Edit Event</h1>
+
+                <p class="page-subtitle">
+                    Update the event details and save your changes.
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- Edit Event Form -->
+
+        <form class="card form-narrow" id="edit-event-form">
+
+            <input type="hidden" name="event_id" id="hidden-id">
+
+            <div class="form-grid">
+
+                <div class="field full">
+
+                    <label for="title">
+                        Event Title <span class="req">*</span>
+                    </label>
+
+                    <input type="text" id="title" name="title"
+                           placeholder="e.g. Community Food Drive"
+                           minlength="3" maxlength="100" required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="category">
+                        Category <span class="req">*</span>
+                    </label>
+
+                    <select id="category" name="category" required>
+
+                        <option value="" disabled>
+                            Select a category
+                        </option>
+
+                        <option>Environment</option>
+                        <option>Community</option>
+                        <option>Education</option>
+                        <option>Health</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="status">
+                        Status <span class="req">*</span>
+                    </label>
+
+                    <select id="status" name="status" required>
+
+                        <option value="" disabled>
+                            Select a status
+                        </option>
+
+                        <option>Open</option>
+                        <option>Full</option>
+                        <option>Closed</option>
+                        <option>Cancelled</option>
+
+                    </select>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="event-date">
+                        Event Date <span class="req">*</span>
+                    </label>
+
+                    <input type="date" id="event-date"
+                           name="event_date" required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="capacity">
+                        Max Volunteers <span class="req">*</span>
+                    </label>
+
+                    <input type="number" id="capacity"
+                           name="capacity" placeholder="e.g. 30"
+                           min="1" max="1000" required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="start-time">
+                        Start Time <span class="req">*</span>
+                    </label>
+
+                    <input type="time" id="start-time"
+                           name="start_time" required>
+
+                </div>
+
+                <div class="field">
+
+                    <label for="end-time">
+                        End Time <span class="req">*</span>
+                    </label>
+
+                    <input type="time" id="end-time"
+                           name="end_time" required>
+
+                </div>
+
+                <div class="field full">
+
+                    <label for="location">
+                        Location <span class="req">*</span>
+                    </label>
+
+                    <input type="text" id="location" name="location"
+                           placeholder="Enter event location"
+                           maxlength="150" required>
+
+                </div>
+
+                <div class="field full">
+
+                    <label for="description">
+                        Description <span class="req">*</span>
+                    </label>
+
+                    <textarea id="description"
+                              name="description"
+                              maxlength="1000"
+                              required
+                              placeholder="Describe the event and volunteer requirements."></textarea>
+
+                    <span class="hint">
+                        Maximum 1000 characters.
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Form Actions -->
+
+            <div class="form-actions">
+
+                <a href="event_details.html"
+                   id="cancel-link"
+                   class="btn btn-outline">
+
+                    Cancel
+
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Update Event
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+
+<script>
+
+    loadAdminNavigation();
+
+    const selectedEvent = getSelectedEvent();
+
+    if (!selectedEvent) {
+
+        showEventNotFound();
+
+    } else {
+
+        document.getElementById("event-id").textContent =
+            selectedEvent.id;
+
+        document.getElementById("hidden-id").value =
+            selectedEvent.id;
+
+        document.getElementById("title").value =
+            selectedEvent.name;
+
+        document.getElementById("category").value =
+            selectedEvent.category;
+
+        document.getElementById("status").value =
+            selectedEvent.status;
+
+        document.getElementById("event-date").value =
+            selectedEvent.date;
+
+        document.getElementById("capacity").value =
+            selectedEvent.capacity;
+
+        document.getElementById("capacity").min =
+            Math.max(1, selectedEvent.approved);
+
+        document.getElementById("start-time").value =
+            selectedEvent.start;
+
+        document.getElementById("end-time").value =
+            selectedEvent.end;
+
+        document.getElementById("location").value =
+            selectedEvent.location;
+
+        document.getElementById("description").value =
+            selectedEvent.description;
+
+        const detailsUrl =
+            "event_details.html?id=" + selectedEvent.id;
+
+        document.getElementById("details-link").href =
+            detailsUrl;
+
+        document.getElementById("cancel-link").href =
+            detailsUrl;
+
+        document.getElementById("edit-event-form")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                const startTime =
+                    document.getElementById("start-time").value;
+
+                const endTime =
+                    document.getElementById("end-time").value;
+
+                if (endTime <= startTime) {
+
+                    alert("End time must be later than start time.");
+
+                    return;
+
+                }
+
+                window.location.href = detailsUrl;
+
+            });
+
+    }
+
+</script>
+
+</body>
+</html>

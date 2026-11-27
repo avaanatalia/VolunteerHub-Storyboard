@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Details | VolunteerHub Admin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,400;1,500&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="navbar/navbar.css">
+    <link rel="stylesheet" href="css/event_management.css">
+
+    <style>
+
+        /* Registration Status */
+
+        .badge-approved {
+            background: var(--sage);
+            color: var(--forest);
+        }
+
+        .badge-pending {
+            background: #FFF1D6;
+            color: #8A5A00;
+        }
+
+        .badge-rejected {
+            background: #FCEEEC;
+            color: #B3261E;
+        }
+
+        /* Registration Layout */
+
+        .registration-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .registration-info {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Volunteer Summary */
+
+        .volunteer-summary {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 18px;
+            margin-bottom: 24px;
+            background: var(--cream);
+            border-radius: 14px;
+        }
+
+        .volunteer-avatar {
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--sage);
+            color: var(--forest);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .volunteer-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .volunteer-id {
+            margin-top: 5px !important;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        /* Registration History */
+
+        .timeline {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            position: relative;
+            padding-bottom: 24px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 16px;
+            top: 34px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-icon {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--sage);
+            color: var(--forest);
+            font-size: 0.8rem;
+        }
+
+        .timeline-content {
+            padding-top: 4px;
+        }
+
+        .timeline-title {
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .timeline-date {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 5px !important;
+        }
+
+        .action-form {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 900px) {
+
+            .registration-layout {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .action-form {
+                width: 100%;
+            }
+
+            .action-form .btn {
+                flex: 1;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Shared Admin Navigation -->
+
+    <div id="admin-navigation"></div>
+
+    <!-- Main Content -->
+
+    <main class="main-content" id="main-content">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="registration_list.html">Registrations</a>
+
+            <span>/</span>
+
+            <span>Registration Details</span>
+
+        </nav>
+
+        <!-- Page Header -->
+
+        <div class="page-header">
+
+            <div>
+
+                <p class="page-eyebrow" id="registration-id"></p>
+
+                <h1 class="page-title">Registration Details</h1>
+
+                <p class="page-subtitle">
+
+                    <span class="badge" id="registration-status"></span>
+
+                </p>
+
+            </div>
+
+            <!-- Approve and Reject Actions -->
+
+            <form id="action-form" class="action-form" hidden>
+
+                <input type="hidden"
+                       name="registration_id"
+                       id="hidden-registration-id">
+
+                <button type="submit"
+                        name="action"
+                        value="Rejected"
+                        class="btn btn-reject">
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                    Reject
+
+                </button>
+
+                <button type="submit"
+                        name="action"
+                        value="Approved"
+                        class="btn btn-primary">
+
+                    <i class="fa-solid fa-check"></i>
+
+                    Approve
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="registration-layout">
+
+            <div class="registration-info">
+
+                <!-- Volunteer Information -->
+
+                <section class="card">
+
+                    <h2 class="card-title">Volunteer</h2>
+
+                    <p class="card-sub">
+                        Person who submitted this registration.
+                    </p>
+
+                    <div class="volunteer-summary">
+
+                        <div class="volunteer-avatar"
+                             id="volunteer-initials"></div>
+
+                        <div>
+
+                            <p class="volunteer-name"
+                               id="volunteer-name"></p>
+
+                            <p class="volunteer-id"
+                               id="volunteer-id"></p>
+
+                        </div>
+
+                    </div>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item">
+
+                            <dt>Email</dt>
+
+                            <dd id="volunteer-email"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Phone</dt>
+
+                            <dd id="volunteer-phone"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Events Completed</dt>
+
+                            <dd id="volunteer-completed"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Member Since</dt>
+
+                            <dd id="volunteer-member-since"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+                <!-- Event Information -->
+
+                <section class="card">
+
+                    <h2 class="card-title">Event</h2>
+
+                    <p class="card-sub">
+                        The event the volunteer wants to join.
+                    </p>
+
+                    <dl class="detail-list">
+
+                        <div class="detail-item full">
+
+                            <dt>Event</dt>
+
+                            <dd id="event-name"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Category</dt>
+
+                            <dd id="event-category"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Date</dt>
+
+                            <dd id="event-date"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Time</dt>
+
+                            <dd id="event-time"></dd>
+
+                        </div>
+
+                        <div class="detail-item">
+
+                            <dt>Location</dt>
+
+                            <dd id="event-location"></dd>
+
+                        </div>
+
+                    </dl>
+
+                </section>
+
+            </div>
+
+            <!-- Registration Summary -->
+
+            <aside class="stack">
+
+                <!-- Available Capacity -->
+
+                <section class="card">
+
+                    <h2 class="card-title">Spots Left</h2>
+
+                    <p class="card-sub">
+                        Check capacity before approving.
+                    </p>
+
+                    <div class="stat-box">
+
+                        <div class="stat-num" id="spots-left"></div>
+
+                        <div class="stat-label" id="capacity-label"></div>
+
+                        <div class="progress">
+
+                            <span id="capacity-progress"></span>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Registration Activity -->
+
+                <section class="card">
+
+                    <h2 class="card-title">Activity</h2>
+
+                    <p class="card-sub">
+                        History of this registration.
+                    </p>
+
+                    <ul class="timeline">
+
+                        <li class="timeline-item">
+
+                            <span class="timeline-icon">
+
+                                <i class="fa-solid fa-paper-plane"></i>
+
+                            </span>
+
+                            <div class="timeline-content">
+
+                                <p class="timeline-title">
+                                    Registration submitted
+                                </p>
+
+                                <p class="timeline-date"
+                                   id="submitted-date"></p>
+
+                            </div>
+
+                        </li>
+
+                        <li class="timeline-item">
+
+                            <span class="timeline-icon">
+
+                                <i id="activity-icon"
+                                   class="fa-solid fa-clock"></i>
+
+                            </span>
+
+                            <div class="timeline-content">
+
+                                <p class="timeline-title"
+                                   id="activity-title"></p>
+
+                                <p class="timeline-date">
+                                    Current status
+                                </p>
+
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </section>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="js/event_data.js"></script>
+<script src="js/registration_data.js"></script>
+
+<script>
+
+    /* Load Admin Navigation */
+
+    loadAdminNavigation();
+
+    /* Highlight Registrations instead of Events */
+
+    document.querySelectorAll(".nav-link").forEach(function(link) {
+
+        link.classList.remove("is-active");
+
+        link.removeAttribute("aria-current");
+
+        if (link.getAttribute("href") === "registration_list.html") {
+
+            link.classList.add("is-active");
+
+            link.setAttribute("aria-current", "page");
+
+        }
+
+    });
+
+    const registration = getSelectedRegistration();
+
+    const volunteer = registration
+        ? getVolunteerById(registration.volunteerId)
+        : null;
+
+    const selectedEvent = registration
+        ? getEventById(registration.eventId)
+        : null;
+
+    if (!registration || !volunteer || !selectedEvent) {
+
+        document.getElementById("main-content").innerHTML = `
+
+            <section class="card">
+
+                <h1 class="page-title">
+                    Registration Not Found
+                </h1>
+
+                <p class="page-subtitle">
+                    The selected registration could not be found.
+                </p>
+
+                <div class="btn-row" style="margin-top:20px;">
+
+                    <a href="registration_list.html"
+                       class="btn btn-primary">
+
+                        Back to Registrations
+
+                    </a>
+
+                </div>
+
+            </section>
+
+        `;
+
+    } else {
+
+        /* Registration Details */
+
+        document.getElementById("registration-id").textContent =
+            registration.id;
+
+        document.getElementById("hidden-registration-id").value =
+            registration.id;
+
+        const statusBadge =
+            document.getElementById("registration-status");
+
+        statusBadge.textContent = registration.status;
+
+        statusBadge.classList.add(
+            "badge-" + registration.status.toLowerCase()
+        );
+
+        /* Volunteer Details */
+
+        const nameParts = volunteer.name.trim().split(/\s+/);
+
+        document.getElementById("volunteer-initials").textContent =
+            nameParts[0].charAt(0) +
+            nameParts[nameParts.length - 1].charAt(0);
+
+        document.getElementById("volunteer-name").textContent =
+            volunteer.name;
+
+        document.getElementById("volunteer-id").textContent =
+            volunteer.id;
+
+        document.getElementById("volunteer-email").textContent =
+            volunteer.email;
+
+        document.getElementById("volunteer-phone").textContent =
+            volunteer.phone;
+
+        document.getElementById("volunteer-completed").textContent =
+            volunteer.completedEvents;
+
+        document.getElementById("volunteer-member-since").textContent =
+            formatEventDate(volunteer.memberSince);
+
+        /* Event Details */
+
+        document.getElementById("event-name").textContent =
+            selectedEvent.name;
+
+        document.getElementById("event-category").textContent =
+            selectedEvent.category;
+
+        document.getElementById("event-date").textContent =
+            formatEventDate(selectedEvent.date);
+
+        document.getElementById("event-time").textContent =
+            formatEventTime(selectedEvent.start) + " – " +
+            formatEventTime(selectedEvent.end);
+
+        document.getElementById("event-location").textContent =
+            selectedEvent.location;
+
+        /* Capacity */
+
+        const spotsLeft =
+            selectedEvent.capacity - selectedEvent.approved;
+
+        document.getElementById("spots-left").textContent =
+            spotsLeft;
+
+        document.getElementById("capacity-label").textContent =
+            spotsLeft + " of " + selectedEvent.capacity +
+            " spots remaining";
+
+        document.getElementById("capacity-progress").style.width =
+            (selectedEvent.approved / selectedEvent.capacity * 100) + "%";
+
+        /* Registration Activity */
+
+        document.getElementById("submitted-date").textContent =
+            formatEventDate(registration.date);
+
+        const activityTitle =
+            document.getElementById("activity-title");
+
+        const activityIcon =
+            document.getElementById("activity-icon");
+
+        if (registration.status === "Approved") {
+
+            activityTitle.textContent = "Registration approved";
+
+            activityIcon.className = "fa-solid fa-check";
+
+        } else if (registration.status === "Rejected") {
+
+            activityTitle.textContent = "Registration rejected";
+
+            activityIcon.className = "fa-solid fa-xmark";
+
+        } else {
+
+            activityTitle.textContent = "Awaiting admin review";
+
+            activityIcon.className = "fa-solid fa-clock";
+
+        }
+
+        /* Display actions for pending registrations only */
+
+        const actionForm = document.getElementById("action-form");
+
+        actionForm.style.display =
+            registration.status === "Pending" ? "flex" : "none";
+
+        actionForm.addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const action = event.submitter
+                ? event.submitter.value
+                : "";
+
+            if (!action) {
+
+                return;
+
+            }
+
+            if (action === "Approved" &&
+                (spotsLeft <= 0 || selectedEvent.status !== "Open")) {
+
+                alert("This event is not available for approval.");
+
+                return;
+
+            }
+
+            if (action === "Approved" &&
+                volunteer.profileStatus !== "Complete") {
+
+                alert("The volunteer must complete their profile first.");
+
+                return;
+
+            }
+
+            const confirmed = confirm(
+
+                action === "Approved"
+                    ? "Approve this registration?"
+                    : "Reject this registration?"
+
+            );
+
+            if (confirmed) {
+
+                window.location.href = "registration_list.html";
+
+            }
+
+        });
+
+    }
+
+</script>
+
+</body>
+</html>
