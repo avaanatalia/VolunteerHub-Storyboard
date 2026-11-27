@@ -2,6 +2,13 @@
 /* ==================================================
    VolunteerHub - Registration Records
    ================================================== */
+/*
+    File        : js/registration_data.js
+    Module      : Registration and Volunteer Management Support
+    Contributor : AVAA NATALIA ANAK AMBIU
+    Student ID  : 2026128713
+    Contribution: Shared registration and volunteer data integration
+*/
 
 const registrationRecords = [
     {
